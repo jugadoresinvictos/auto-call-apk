@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#08080F">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Configuracion"
+            android:textSize="24sp"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="6dp"/>
+
+        <TextView
+            android:id="@+id/tvDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="14sp"
+            android:textColor="#4A4A6A"
+            android:layout_marginBottom="32dp"/>
+
+        <!-- Codigo generado (Dispositivo A) -->
+        <LinearLayout
+            android:id="@+id/layoutCode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_blue"
+            android:padding="24dp"
+            android:gravity="center"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TU CODIGO"
+                android:textSize="11sp"
+                android:textColor="#4A9EFF"
+                android:letterSpacing="0.12"
+                android:layout_marginBottom="12dp"/>
+
+            <TextView
+                android:id="@+id/tvCode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="------"
+                android:textSize="32sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:letterSpacing="0.4"
+                android:fontFamily="monospace"
+                android:layout_marginBottom="12dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Comparte este codigo con el Dispositivo B"
+                android:textSize="13sp"
+                android:textColor="#4A7AA8"
+                android:gravity="center"/>
+        </LinearLayout>
+
+        <!-- Campo para codigo (Dispositivo B) -->
+        <LinearLayout
+            android:id="@+id/layoutCodeInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CODIGO DEL DISPOSITIVO A"
+                android:textSize="11sp"
+                android:textColor="#4A9EFF"
+                android:letterSpacing="0.1"
+                android:layout_marginBottom="10dp"/>
+
+            <EditText
+                android:id="@+id/etCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapCharacters"
+                android:maxLength="10"
+                android:textSize="20sp"
+                android:textColor="#FFFFFF"
+                android:hint="AB3XY7"
+                android:background="@drawable/card_bg"
+                android:padding="20dp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.3"/>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnActivate"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Continuar"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:background="@drawable/btn_blue"/>
+
+    </LinearLayout>
+</ScrollView>

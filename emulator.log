@@ -1,0 +1,276 @@
+INFO         | Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+DEBUG   | Current emulator version 37.2.13 is the same as the required version 37.2.13.
+INFO         | Found AVD name 'Pixel_Test'
+INFO         | Found AVD target architecture: x86_64
+INFO         | argv[0]: 'C:\Android\Sdk\emulator\emulator.exe'; program directory: 'C:\Android\Sdk\emulator'
+INFO         | Found systemPath C:\Android\Sdk\system-images\android-34\google_apis\x86_64\
+DEBUG   | autoconfig: -skin 1080x2400
+DEBUG   | autoconfig: -skindir (null)
+DEBUG   | init, loading C:\Android\Sdk\emulator\lib\advancedFeatures.ini
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: GLPipeChecksum = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceANGLE = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceSwiftshader = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: HYPERV = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: HVF = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: KVM = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: FastSnapshotV1 = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ScreenRecording = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VirtualScene = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VideoPlayback = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: GenericSnapshotsUI = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: WindowsOnDemandSnapshotLoad = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: WindowsHypervisorPlatform = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: LocationUiV2 = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: SnapshotAdb = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: QuickbootFileBacked = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: OnDemandSnapshotLoad = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: Vulkan = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: IpDisconnectOnLoad = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: HasSharedSlotsHostMemoryAllocator = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: CarVHalTable = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanSnapshots = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: DynamicMediaProfile = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: CarVhalReplay = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: NoDelayCloseColorBuffer = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: NoDeviceFrame = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VirtioGpuNativeSync = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanShaderFloat16Int8 = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: CarRotary = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: TvRemote = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: GuestUsesAngle = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VirtioGpuFenceContexts = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: AsyncComposeSupport = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanAstcLdrEmulation = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanYcbcrEmulation = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: NetsimWebUi = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: NetsimCliUi = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: WiFiPacketStream = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanAllocateDeviceMemoryOnly = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanAllocateHostMemory = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: QtRawKeyboardInput = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: BypassVulkanDeviceFeatureOverrides = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanDebugUtils = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanCommandBufferCheckpoints = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanVirtualQueue = on
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanRobustness = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceLavapipe = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceLavapipeForSoftwareRendering = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceGpuHost = off
+DEBUG   | Crash dump message: 'gpu found. vendor id 1414 device id 0x008c'
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: ForceGpuSoftware = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: NetsimX = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanProtectedMemoryEmulation = off
+DEBUG   | FeatureControl::initHostFeatureAndParseDefault: VulkanUseDedicatedAhbMemoryType = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GrallocSync = off
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GrallocSync (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: EncryptUserData = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: EncryptUserData (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: IntelPerformanceMonitoringUnit = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: IntelPerformanceMonitoringUnit (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLAsyncSwap = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLAsyncSwap (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLDMA = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLDMA (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLDMA2 = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLDirectMem = off
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLDirectMem (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLESDynamicVersion = off
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GLESDynamicVersion (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: Wifi = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: PlayStoreImage = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: LogcatPipe = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: LogcatPipe (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: SystemAsRoot = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: KernelDeviceTreeBlobSupport = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: DynamicPartition = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: DynamicPartition (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: RefCountPipe = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: RefCountPipe (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: HostComposition = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: HostComposition (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: WifiConfigurable = off
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioInput = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioInput (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: MultiDisplay = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: MultiDisplay (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VulkanNullOptionalStrings = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VulkanNullOptionalStrings (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: YUV420888toNV21 = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: YUVCache = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: YUVCache (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: KeycodeForwarding = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VulkanIgnoredHandles = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VulkanIgnoredHandles (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioGpuNext = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: Mac80211hwsimUserspaceManaged = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: Mac80211hwsimUserspaceManaged (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: HardwareDecoder = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: HardwareDecoder (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioWifi = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioWifi (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: ModemSimulator = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: ModemSimulator (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioMouse = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtconsoleLogcat = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtconsoleLogcat (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioVsockPipe = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioVsockPipe (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VulkanQueueSubmitWithCommands = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VulkanQueueSubmitWithCommands (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VulkanBatchedDescriptorSetUpdate = off
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VulkanBatchedDescriptorSetUpdate (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: Minigbm = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GnssGrpcV1 = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: DeviceSkinOverlay = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: DeviceSkinOverlay (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: BluetoothEmulation (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: DeviceStateOnBoot = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: DeviceStateOnBoot (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: HWCMultiConfigs = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: HWCMultiConfigs (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioSndCard = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioSndCard (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioTablet = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VsockSnapshotLoadFixed_b231345789 = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: DownloadableSnapshot = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: SupportPixelFold = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: SupportPixelFold (guest) = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: DeviceKeyboardHasAssistKey = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: Uwb = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: GuestAngle = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidVirtualizationFramework = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: XrModeUI = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: VirtioDualModeMouse = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: DualModeMouseDisplayHostCursor = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AllAppsForHomeTray = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: MicrophoneToggleUI = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: QemuCameraSensorOrientation = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: XrDimming = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: XrHandAndEyePointers = on
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: Nfc = off
+DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: XrStatusLed = on
+DEBUG   | FeatureControl::setIfNotOverridenOrGuestDisabled: ForceSwiftshader is changed to enabled
+DEBUG   | Server flags enabled ForceSwiftshader
+DEBUG   | autoconfig: -kernel C:\Android\Sdk\system-images\android-34\google_apis\x86_64\\kernel-ranchu
+DEBUG   | Target arch = 'x86_64'
+DEBUG   | Auto-detect: Kernel image requires new device naming scheme.
+DEBUG   | Auto-detect: Kernel does not support YAFFS2 partitions.
+DEBUG   | autoconfig: -ramdisk C:\Android\Sdk\system-images\android-34\google_apis\x86_64\\ramdisk.img
+DEBUG   | Using initial system image: C:\Android\Sdk\system-images\android-34\google_apis\x86_64\\system.img
+DEBUG   | Using initial vendor image: C:\Android\Sdk\system-images\android-34\google_apis\x86_64\\vendor.img
+DEBUG   | autoconfig: -data C:\Users\Administrator\.android\avd\..\avd\Pixel_Test.avd\userdata-qemu.img
+DEBUG   | autoconfig: -initdata C:\Users\Administrator\.android\avd\..\avd\Pixel_Test.avd\userdata.img
+DEBUG   | autoconfig: -cache C:\Users\Administrator\.android\avd\..\avd\Pixel_Test.avd\cache.img
+DEBUG   | Physical RAM size: 4096MB
+DEBUG   | VM heap size 512MB is below hardware specified minimum of 576MB,setting it to that value
+DEBUG   | System image is read only
+INFO         | IPv4 server found: 8.8.8.8
+INFO         | Ignore IPv6 address: 80b9:8021:3702:0:d0b1:8021:3702:0
+INFO         | Ignore IPv6 address: 80b9:8021:3702:0:d0b1:8021:3702:0
+INFO         | Ignore IPv6 address: 80b9:8021:3702:0:d0b1:8021:3702:0
+DEBUG   | Found 1 DNS servers:
+DEBUG   | 	8.8.8.8
+##############################################################################
+##                        WARNING - ACTION REQUIRED                         ##
+##  Consider using the '-metrics-collection' flag to help improve the       ##
+##  emulator by sending anonymized usage data. Or use the '-no-metrics'     ##
+##  flag to bypass this warning and turn off the metrics collection.        ##
+##  In a future release this warning will turn into a one-time blocking     ##
+##  prompt to ask for explicit user input regarding metrics collection.     ##
+##                                                                          ##
+##  Please see '-help-metrics-collection' for more details. You can use     ##
+##  '-metrics-to-file' or '-metrics-to-console' flags to see what type of   ##
+##  data is being collected by emulator as part of usage statistics.        ##
+##############################################################################
+INFO         | Guest GLES Driver: Auto (ext controls)
+INFO         | GPU mode control feature flag 'ForceSwiftshader' is set
+INFO         | GPU mode selection will be done based on user provided feature flags
+DEBUG   | emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 0
+
+DEBUG   | Crash dump message: 'emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 0'
+INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+DEBUG   | setCurrentRenderer: swiftshader swiftshader gles:Swiftshader Indirect vulkan:Swiftshader Indirect
+DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+
+DEBUG   | Crash dump message: 'emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes'
+DEBUG   | Crash dump message: 'Deciding if GLDirectMem/Vulkan should be enabled. Selected GLES renderer: Swiftshader Indirect Selected Vulkan renderer: Swiftshader Indirect API level: 34 '
+DEBUG   | Crash dump message: 'Enabling Vulkan'
+DEBUG   | FeatureControl::setIfNotOverriden: Vulkan is changed to enabled
+DEBUG   | FeatureControl::setIfNotOverriden: GLDirectMem is changed to enabled
+DEBUG   | Crash dump message: 'Enabling GLDirectMem'
+DEBUG   | GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+DEBUG   | Adding to the library search path: C:\Android\Sdk\emulator\lib64\gles_swiftshader
+
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasCompatibleHypervisor
+INFO         |      Ok: Hypervisor compatibility to run avd: `Pixel_Test` are met
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `Pixel_Test` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `Pixel_Test` are met
+DEBUG   | Starting hostapd main loop.
+DEBUG   | found magic skin width=1080 height=2400 bpp=32
+
+WARNING      | Failed to process .ini file C:\Users\Administrator\.android\avd\..\avd\Pixel_Test.avd\quickbootChoice.ini for reading.
+DEBUG   | Requested console port 5554: Inferring adb port 5555.
+DEBUG   | CPU Acceleration: working
+DEBUG   | CPU Acceleration status: AEHD (version 2.2) is installed and usable.
+DEBUG   | handleCpuAcceleration: feature check for hvf
+DEBUG   | FeatureControl::setIfNotOverriden: VsockSnapshotLoadFixed_b231345789 is changed to enabled
+DEBUG   | Bluetooth requested by guest
+DEBUG   | started modem simulator host server at port: 59829
+INFO         | Critical: Failed to load opengl32sw (The specified module could not be found.) (:0, )
+INFO         | Warning: Software OpenGL failed. Falling back to system OpenGL. (:0, )
+DEBUG   | emulator_window_framebuffer_create: 1080x2400
+
+INFO         | Storing crashdata in: C:\Users\ADMINI~1\AppData\Local\Temp\2\\AndroidEmulator\emu-crash-37.2.13.db, detection is enabled for process: 9000
+INFO         | Showing crashdialog to get consent.
+  module_list[0].crashpad_annotations["ERRLOG"] (type = 1) = Failed to find ColorBuffer: 100
+Failed to bind to texture: invalid color buffer.
+Failed to find ColorBuffer: 204
+Failed to bind to texture: invalid color buffer.
+Failed to find ColorBuffer: 222
+Failed to bind to texture: invalid color buffer.
+Failed to find ColorBuffer: 280
+Failed to bind to texture: invalid color buffer.
+Failed to find ColorBuffer: 299
+Failed to bind to texture: invalid color buffer.
+DisplaySurfaceGlContextHelper context was preempted by others, current=0000000000000003, needed=0000000000000003, thread=0000026C905A2098
+Failed to restore previous context: 12297
+Failed to find ColorBuffer: 448
+Failed to bind to texture: invalid color buffer.
+Failed to find ColorBuffer: 481
+Failed to bind to texture: invalid color buffer.
+Failed to find ColorBuffer: 511
+Failed to bind to texture: invalid color buffer.
+Failed to find ColorBuffer: 550
+Failed to bind to texture: invalid color buffer.
+Failed to find ColorBuffer: 711
+Failed to bind to texture: invalid color buffer.
+Failed to find ColorBuffer: 784
+Failed to bind to texture: invalid color buffer.
+Failed to find ColorBuffer: 962
+Failed to bind to texture: invalid color buffer.
+
+  module_list[0].crashpad_annotations["ro.build.fingerprint"] (type = 1) = google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
+  module_list[0].crashpad_annotations["free_ram"] (type = 1) = 2702
+  module_list[0].crashpad_annotations["cpu_cores"] (type = 1) = 6
+  module_list[0].crashpad_annotations["PlayStore.enabled"] (type = 1) = no
+  module_list[0].crashpad_annotations["hw.lcd.width"] (type = 1) = 1080
+  module_list[0].crashpad_annotations["hw.ramSize"] (type = 1) = 4096
+  module_list[0].crashpad_annotations["hw.lcd.height"] (type = 1) = 2400
+  module_list[0].crashpad_annotations["hw.gpu.mode"] (type = 1) = swiftshader_indirect
+  module_list[0].crashpad_annotations["hw.sensor.hinge"] (type = 1) = no
+  module_list[0].crashpad_annotations["disk.dataPartition.size"] (type = 1) = 10G
+  module_list[0].crashpad_annotations["avd_space"] (type = 1) = 0
+  module_list[0].crashpad_annotations["hw.cpu.ncore"] (type = 1) = 4
+  module_list[0].crashpad_annotations["hw.gpu.enabled"] (type = 1) = yes
+  module_list[0].crashpad_annotations["grpc"] (type = 1) = cn:T,adv,
+  module_list[0].crashpad_annotations["AVD_FLAVOR"] (type = 1) = AVD_PHONE
+  module_list[0].crashpad_annotations["gfxstream_features"] (type = 1) = GlPipeChecksum, Vulkan, HasSharedSlotsHostMemoryAllocator, VulkanShaderFloat16Int8, GlAsyncSwap, GlDma, GlDirectMem, GlesDynamicVersion, RefCountPipe, HostComposition, VulkanNullOptionalStrings, YuvCache, VulkanIgnoredHandles, VulkanQueueSubmitWithCommands, HwcMultiC

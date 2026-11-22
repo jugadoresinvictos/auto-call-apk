@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AUTO CALLER</string>
+    <string name="accessibility_service_label">AUTO CALLER — Detectar números</string>
+    <string name="accessibility_service_description">Permite a AUTO CALLER detectar números de teléfono visibles en pantalla para el botón flotante.</string>
+</resources>

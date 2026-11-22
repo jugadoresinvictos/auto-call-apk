@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#070714"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="32dp">
+
+        <!-- ══ Top bar ══ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="6dp">
+
+            <TextView
+                android:id="@+id/btnBack"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:text="&#8592;"
+                android:textSize="20sp"
+                android:textColor="#00E085"
+                android:gravity="center"
+                android:background="@drawable/card_bg"
+                android:layout_marginEnd="14dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Dispositivo B"
+                    android:textSize="20sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="El que hace las llamadas"
+                    android:textSize="12sp"
+                    android:textColor="#6A6A95"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvAppVersion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="v40.0"
+                android:textSize="10sp"
+                android:textColor="#2A2A50"
+                android:background="@drawable/card_bg"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp"/>
+        </LinearLayout>
+
+        <!-- Divisor -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#12122A"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- ══ Sección NO vinculado ══ -->
+        <LinearLayout
+            android:id="@+id/sectionUnlinked"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_bg"
+                android:padding="24dp"
+                android:layout_marginBottom="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="INGRESA EL C&#211;DIGO DEL DISPOSITIVO A"
+                    android:textSize="10sp"
+                    android:textColor="#00E085"
+                    android:letterSpacing="0.12"
+                    android:layout_marginBottom="16dp"/>
+
+                <EditText
+                    android:id="@+id/etCode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapCharacters"
+                    android:maxLength="10"
+                    android:textSize="24sp"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#4A4A70"
+                    android:hint="AB3XY7"
+                    android:background="@drawable/input_dark"
+                    android:padding="18dp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.4"
+                    android:layout_marginBottom="16dp"/>
+
+                <TextView
+                    android:id="@+id/btnScanQR"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="&#128247;  Escanear QR del panel"
+                    android:textSize="14sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/btn_blue"
+                    android:layout_marginBottom="10dp"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="&#8213;&#8213;&#8213;  o escribe el c&#243;digo manualmente  &#8213;&#8213;&#8213;"
+                    android:textSize="11sp"
+                    android:textColor="#3A3A6A"
+                    android:gravity="center"
+                    android:layout_marginBottom="10dp"/>
+
+                <TextView
+                    android:id="@+id/btnLink"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="Vincular dispositivo"
+                    android:textSize="14sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/btn_green"
+                    android:clickable="true"
+                    android:focusable="true"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ══ Sección YA vinculado ══ -->
+        <LinearLayout
+            android:id="@+id/sectionLinked"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Card código vinculado -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_green"
+                android:padding="24dp"
+                android:layout_marginBottom="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="16dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="VINCULADO CON DISPOSITIVO A"
+                        android:textSize="10sp"
+                        android:textColor="#00E085"
+                        android:letterSpacing="0.1"/>
+
+                    <TextView
+                        android:id="@+id/tvLinkedBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="&#11044; Listo"
+                        android:textSize="10sp"
+                        android:textColor="#00E085"
+                        android:background="@drawable/badge_active"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="3dp"/>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvCodeB"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="------"
+                    android:textSize="38sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.5"
+                    android:gravity="center"
+                    android:fontFamily="monospace"
+                    android:layout_marginBottom="16dp"/>
+
+                <!-- Separador -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#1A2A1A"
+                    android:layout_marginBottom="14dp"/>
+
+                <!-- Fila fijar código -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="16dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="&#128274;  Fijar c&#243;digo"
+                            android:textSize="15sp"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="3dp"/>
+
+                        <TextView
+                            android:id="@+id/tvLockDesc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="El c&#243;digo no cambiar&#225; autom&#225;ticamente"
+                            android:textSize="12sp"
+                            android:textColor="#8A8AB0"/>
+                    </LinearLayout>
+
+                    <Switch
+                        android:id="@+id/switchLockCode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnUnlink"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:text="Desvincular"
+                    android:textSize="13sp"
+                    android:textColor="#8A8AB0"
+                    android:gravity="center"
+                    android:background="@drawable/btn_ghost"
+                    android:clickable="true"
+                    android:focusable="true"/>
+            </LinearLayout>
+
+            <!-- Aviso CALL_PHONE -->
+            <LinearLayout
+                android:id="@+id/cardCallPhoneWarning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_orange"
+                android:padding="18dp"
+                android:layout_marginBottom="14dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
+
+                    <TextView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:text="&#9888;"
+                        android:textSize="14sp"
+                        android:textColor="#FF7730"
+                        android:gravity="center"
+                        android:layout_marginEnd="10dp"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="PERMISO DE TEL&#201;FONO NECESARIO"
+                        android:textSize="10sp"
+                        android:textColor="#FF7730"
+                        android:letterSpacing="0.1"/>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="AutoCall necesita el permiso de Tel&#233;fono para iniciar llamadas autom&#225;ticamente. Sin &#233;l, el n&#250;mero se abrir&#225; en el marcador pero no llamar&#225; solo."
+                    android:textSize="13sp"
+                    android:textColor="#CCCCCC"
+                    android:layout_marginBottom="14dp"/>
+
+                <TextView
+                    android:id="@+id/btnRequestCallPhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Conceder permiso de Tel&#233;fono"
+                    android:textSize="13sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/btn_orange"
+                    android:clickable="true"
+                    android:focusable="true"/>
+            </LinearLayout>
+
+            <!-- Card recepción -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_bg"
+                android:padding="22dp"
+                android:layout_marginBottom="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="RECEPCI&#211;N DE LLAMADAS"
+                    android:textSize="10sp"
+                    android:textColor="#00E085"
+                    android:letterSpacing="0.14"
+                    android:layout_marginBottom="16dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Escuchar n&#250;meros entrantes"
+                            android:textSize="15sp"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="4dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Llama autom&#225;ticamente al recibir"
+                            android:textSize="12sp"
+                            android:textColor="#8A8AB0"/>
+                    </LinearLayout>
+
+                    <Switch
+                        android:id="@+id/switchReceiver"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Card audio automático -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_bg"
+                android:padding="22dp"
+                android:layout_marginBottom="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="AUDIO AUTOM&#193;TICO"
+                    android:textSize="10sp"
+                    android:textColor="#00E085"
+                    android:letterSpacing="0.14"
+                    android:layout_marginBottom="18dp"/>
+
+                <!-- Altavoz -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="16dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="&#128266;  Activar altavoz"
+                            android:textSize="15sp"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="3dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Pone el altavoz al iniciar la llamada"
+                            android:textSize="12sp"
+                            android:textColor="#8A8AB0"/>
+                    </LinearLayout>
+
+                    <Switch
+                        android:id="@+id/switchAutoSpeaker"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#12122A"
+                    android:layout_marginBottom="16dp"/>
+
+                <!-- Silencio micro -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="&#128263;  Silenciar micr&#243;fono"
+                            android:textSize="15sp"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="3dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Silencia el micro al iniciar la llamada"
+                            android:textSize="12sp"
+                            android:textColor="#8A8AB0"/>
+                    </LinearLayout>
+
+                    <Switch
+                        android:id="@+id/switchAutoMute"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Botón CallApp como predeterminado -->
+            <TextView
+                android:id="@+id/btnSetDefaultDialer"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Establecer CallApp como marcador"
+                android:textSize="13sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:background="@drawable/btn_green"
+                android:layout_marginBottom="14dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <!-- Info -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@drawable/card_bg"
+                android:padding="18dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:text="&#9432;"
+                    android:textSize="14sp"
+                    android:textColor="#00E085"
+                    android:gravity="center"
+                    android:layout_marginEnd="12dp"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Necesitas CallApp instalado y como marcador predeterminado para que las llamadas pasen por CallApp."
+                    android:textSize="12sp"
+                    android:textColor="#8A8AB0"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToOutline="true">
+
+    <!-- Handle bar -->
+    <FrameLayout
+        android:id="@+id/doxHandle"
+        android:layout_width="match_parent"
+        android:layout_height="50dp">
+
+        <!-- Drag pill -->
+        <View
+            android:layout_width="38dp"
+            android:layout_height="4dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="8dp"
+            android:background="#40FFFFFF"
+            android:backgroundTint="@null" />
+
+        <!-- Phone number label -->
+        <TextView
+            android:id="@+id/doxHandleNum"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:textStyle="bold"
+            android:typeface="monospace"
+            android:textColor="#FFEEF0FF"
+            android:textSize="14sp" />
+
+        <!-- Close button -->
+        <TextView
+            android:id="@+id/doxCloseBtn"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_gravity="end"
+            android:gravity="center"
+            android:text="✕"
+            android:textSize="16sp"
+            android:textColor="#55FFFFFF" />
+
+    </FrameLayout>
+
+    <!-- Thin divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#18904FF0" />
+
+    <!-- Loading state -->
+    <LinearLayout
+        android:id="@+id/doxLoading"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/doxLoadingTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Buscando..."
+            android:textColor="#80C0D8FF"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+    <!-- Results scroll -->
+    <ScrollView
+        android:id="@+id/doxScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/doxRows"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="14dp" />
+
+    </ScrollView>
+
+</LinearLayout>

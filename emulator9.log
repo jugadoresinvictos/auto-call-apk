@@ -1,0 +1,170 @@
+INFO         | Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | Found systemPath C:\Android\Sdk\system-images\android-34\google_apis\x86_64\
+INFO         | Crashreporting disabled, not reporting crashes.
+INFO         | Feature 'GLDirectMem' (53) is overridden to 'disabled'
+INFO         | IPv4 server found: 8.8.8.8
+INFO         | Ignore IPv6 address: 2041:c8f6:8e02:0:7039:c8f6:8e02:0
+INFO         | Ignore IPv6 address: 2041:c8f6:8e02:0:7039:c8f6:8e02:0
+INFO         | Ignore IPv6 address: 2041:c8f6:8e02:0:7039:c8f6:8e02:0
+##############################################################################
+##                        WARNING - ACTION REQUIRED                         ##
+##  Consider using the '-metrics-collection' flag to help improve the       ##
+##  emulator by sending anonymized usage data. Or use the '-no-metrics'     ##
+##  flag to bypass this warning and turn off the metrics collection.        ##
+##  In a future release this warning will turn into a one-time blocking     ##
+##  prompt to ask for explicit user input regarding metrics collection.     ##
+##                                                                          ##
+##  Please see '-help-metrics-collection' for more details. You can use     ##
+##  '-metrics-to-file' or '-metrics-to-console' flags to see what type of   ##
+##  data is being collected by emulator as part of usage statistics.        ##
+##############################################################################
+INFO         | Guest GLES Driver: Auto (ext controls)
+INFO         | GPU mode control feature flag 'ForceSwiftshader' is set
+INFO         | GPU mode selection will be done based on user provided feature flags
+INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasCompatibleHypervisor
+INFO         |      Ok: Hypervisor compatibility to run avd: `Pixel_Test` are met
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `Pixel_Test` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `Pixel_Test` are met
+INFO         | Critical: Failed to load opengl32sw (The specified module could not be found.) (:0, )
+INFO         | Warning: Software OpenGL failed. Falling back to system OpenGL. (:0, )
+INFO         | Initializing gfxstream backend
+INFO         | startOpenglesRendererImpl: gpu info
+INFO         | GPU #1
+  Make: 1414
+  Model: Microsoft Basic Render Driver
+  Device ID: 008c
+
+INFO         | Disabling implicit Vulkan layers to avoid compatibility issues. Set VK_LOADER_LAYERS_DISABLE manually to disable this behavior.
+INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
+INFO         | initIcdPaths: Resolved SwiftShader driver DLL path for direct loading: C:\Android\Sdk\emulator\lib64\vulkan\vk_swiftshader.dll
+INFO         | getPossibleLoaderPaths: Bypassing Vulkan Loader, using direct driver path: C:\Android\Sdk\emulator\lib64\vulkan\vk_swiftshader.dll
+INFO         | SharedLibrary::open for [C:\Android\Sdk\emulator\lib64\vulkan\vk_swiftshader.dll]
+INFO         | Added library: C:\Android\Sdk\emulator\lib64\vulkan\vk_swiftshader.dll
+INFO         | Selecting Vulkan device: SwiftShader Device (LLVM 10.0.0), Version: 1.2.0
+INFO         | Using Vulkan externalMemoryMode: HostAllocation for VkEmulation
+INFO         | Format VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 does not support YCbCr sampler conversion
+INFO         | Format VK_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 does not support YCbCr sampler conversion
+INFO         | Initializing VkEmulation features:
+INFO         |     glInteropSupported: false
+INFO         |     useDeferredCommands: true
+INFO         |     createResourceWithRequirements: true
+INFO         |     useVulkanComposition: false
+INFO         |     useVulkanNativeSwapchain: false
+INFO         |     enable guestRenderDoc: false
+INFO         |     ASTC LDR emulation mode: Gpu
+INFO         |     enable ETC2 emulation: true
+INFO         |     enable Ycbcr emulation: false
+INFO         |     guestVulkanOnly: false
+INFO         |     useDedicatedAllocations: false
+INFO         |     guestVulkanMaxApiVersion: 1.3.0
+INFO         |     enableProtectedMemoryEmulation: false
+INFO         | Graphics Adapter Vendor Google (Google Inc.)
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAACvpqMd9cpO1IJGLdDiDO10rrnEWNs8EU16zJvaNPOFac8O8nh0tOYHCvQ20rqN69WElUZBWT/VLrLesfIkIaGp5jBeKbX4PAeyM1Xz9c0Ib2dn/BNPnKraAGNO+8nAMCRIkuDHpx1208CkwYHUddXRpGx/d7dnijUVUlOR+4yYKeC2ZVheW3ahaASfL/n+lL997Qh7DJapIK/bavRg5/QrxB3GzMid9xJ7LSbOJq1iBK91PX9dSoC40LGgCjdO97+9zVCMmpyB4ubYLG+bLfEcBpRAerf+YRURhRFc/GQaW96P3uyP0dJS67Y80pmlcW4ltAdT30LKaxXZvfoCkm2G2/gPD9mHduVVZ0bqG10XIwM375cgqlDO/n4Z92CZGTBRFLS/w68f7VzmHSE87xGyaOdF0ngDrBbwDHpFC2R96Uex/uwjoQFcY5eUNyyJ5Z11UQMuLWbiG26IDga5ts/3SJeWR/VeDmn0irID3viCkPA+vtt55/4kEhlJL506U+8KYqAqjOwLJfxAjEwM1t652doNdEppwxFiif4/TGn2A2tyF98ldYDioaQxtdxeXLEx/jgBBhtFzNLtbFAjmnY03VebE7fLsWLDvNQ4QIS56Gad0NY5EuSoUicg/Iy+mLKB/GiDX2Q5b/BbcgWj8TKlz3d6EDjZaR/xE+B+uUSgOf20EvAEAAQA= @unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAACvpqMd9cpO1IJGLdDiDO10rrnEWNs8EU16zJvaNPOFac8O8nh0tOYHCvQ20rqN69WElUZBWT/VLrLesfIkIaGp5jBeKbX4PAeyM1Xz9c0Ib2dn/BNPnKraAGNO+8nAMCRIkuDHpx1208CkwYHUddXRpGx/d7dnijUVUlOR+4yYKeC2ZVheW3ahaASfL/n+lL997Qh7DJapIK/bavRg5/QrxB3GzMid9xJ7LSbOJq1iBK91PX9dSoC40LGgCjdO97+9zVCMmpyB4ubYLG+bLfEcBpRAerf+YRURhRFc/GQaW96P3uyP0dJS67Y80pmlcW4ltAdT30LKaxXZvfoCkm2G2/gPD9mHduVVZ0bqG10XIwM375cgqlDO/n4Z92CZGTBRFLS/w68f7VzmHSE87xGyaOdF0ngDrBbwDHpFC2R96Uex/uwjoQFcY5eUNyyJ5Z11UQMuLWbiG26IDga5ts/3SJeWR/VeDmn0irID3viCkPA+vtt55/4kEhlJL506U+8KYqAqjOwLJfxAjEwM1t652doNdEppwxFiif4/TGn2A2tyF98ldYDioaQxtdxeXLEx/jgBBhtFzNLtbFAjmnY03VebE7fLsWLDvNQ4QIS56Gad0NY5EuSoUicg/Iy+mLKB/GiDX2Q5b/BbcgWj8TKlz3d6EDjZaR/xE+B+uUSgOf20EvAEAAQA= @unknown
+INFO         |   androidboot.qemu.avd_name=Pixel_Test
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X2X13X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+AEHD is operational
+host doesn't support requested feature: CPUID.01H:ECX.xsave [bit 26]
+host doesn't support requested feature: CPUID.01H:ECX.avx [bit 28]
+host doesn't support requested feature: CPUID.01H:ECX.xsave [bit 26]
+host doesn't support requested feature: CPUID.01H:ECX.avx [bit 28]
+host doesn't support requested feature: CPUID.01H:ECX.xsave [bit 26]
+host doesn't support requested feature: CPUID.01H:ECX.avx [bit 28]
+host doesn't support requested feature: CPUID.01H:ECX.xsave [bit 26]
+host doesn't support requested feature: CPUID.01H:ECX.avx [bit 28]
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: C:\Android\Sdk\emulator\lib\emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: C:\Users\Administrator\AppData\Local\Temp\avd\running\12224\jwks\4b45f246-c576-4169-a1d1-dedc90261cb1\active.jwk
+INFO         | Scanning C:\Users\Administrator\AppData\Local\Temp\avd\running\12224\jwks\4b45f246-c576-4169-a1d1-dedc90261cb1 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: C:\Users\Administrator\AppData\Local\Temp\avd\running\pid_12224.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasCompatibleHypervisor
+INFO         |      Ok: Hypervisor compatibility to run avd: `Pixel_Test` are met
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `Pixel_Test` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `Pixel_Test` are met
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+INFO         | Warning: QMetaObject::connectSlotsByName: No matching signal for on_rgbcSensorValueWidget_valueChanged() (:0, )
+INFO         | Warning: QMetaObject::connectSlotsByName: No matching signal for on_posture_valueChanged(int) (:0, )
+INFO         | TouchpadHolder: registering via hw_xr_led agent for instance=0000028EFE2693C0
+INFO         | Warning: QObject::connect: Cannot queue arguments of type 'std::vector<android::emulation::control::SnapshotInfo>'
+(Make sure 'std::vector<android::emulation::control::SnapshotInfo>' is registered using qRegisterMetaType().) (:0, )
+INFO         | AVD supportsNativeGLES=1, supportsGuestAngle=0
+INFO         | Platform does not support Guest Angle
+INFO         | Created extended window in 793.405ms
+INFO         | Critical: UpdateLayeredWindowIndirect failed for ptDst=(1193, -675), size=(450x32), dirty=(450x33 0, 0) (A device attached to the system is not functioning.) (:0, )
+INFO         | Critical: UpdateLayeredWindowIndirect failed for ptDst=(1193, -675), size=(450x32), dirty=(450x33 0, 0) (A device attached to the system is not functioning.) (:0, )
+INFO         | Boot completed in 264269 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | IPv4 server found: 8.8.8.8
+INFO         | Ignore IPv6 address: d0d7:4c16:9002:0:20d0:4c16:9002:0
+INFO         | Ignore IPv6 address: d0d7:4c16:9002:0:20d0:4c16:9002:0
+INFO         | Ignore IPv6 address: d0d7:4c16:9002:0:20d0:4c16:9002:0
+INFO         | IPv4 server found: 8.8.8.8
+INFO         | Ignore IPv6 address: d0d7:4c16:9002:0:20d0:4c16:9002:0
+INFO         | Ignore IPv6 address: d0d7:4c16:9002:0:20d0:4c16:9002:0
+INFO         | Ignore IPv6 address: d0d7:4c16:9002:0:20d0:4c16:9002:0
+INFO         | IPv4 server found: 8.8.8.8
+INFO         | Ignore IPv6 address: d0d7:4c16:9002:0:20d0:4c16:9002:0
+INFO         | Ignore IPv6 address: d0d7:4c16:9002:0:20d0:4c16:9002:0
+INFO         | Ignore IPv6 address: d0d7:4c16:9002:0:20d0:4c16:9002:0
+ERROR        | Failed to find ColorBuffer: 299
+ERROR        | Failed to bind to texture: invalid color buffer.
+WARNING      | Netsim Wifi ipv6:%5B::1%5D:60023 is gone due to CANCELLED
+INFO         | ipv6:%5B::1%5D:60023: Got goaway [2] err=UNAVAILABLE:GOAWAY received; Error code: 2; Debug Text: Cancelling all calls {http2_error:2}
+INFO         | Wait for emulator (pid 12224) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+
+WARNING      | Not saving state: RAM not mapped as shared
+INFO         | Saving snapshot 'default_boot' took 7 ms
+INFO         | Wait for emulator (pid 12224) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+
+INFO         | removeAll

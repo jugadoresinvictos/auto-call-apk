@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="54dp"
+    android:layout_height="54dp"
+    android:elevation="14dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Halo exterior pulsante -->
+    <View
+        android:id="@+id/glowRing"
+        android:layout_width="54dp"
+        android:layout_height="54dp"
+        android:layout_gravity="center"
+        android:background="@drawable/circle_glow_ring"
+        android:alpha="0.6"/>
+
+    <!-- Botón principal -->
+    <TextView
+        android:id="@+id/floatBtn"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:text="📡"
+        android:textSize="20sp"
+        android:gravity="center"
+        android:background="@drawable/circle_button"
+        android:elevation="2dp"
+        android:layout_gravity="center"
+        android:clickable="false"
+        android:focusable="false"
+        android:contentDescription="AutoCall"/>
+
+</FrameLayout>

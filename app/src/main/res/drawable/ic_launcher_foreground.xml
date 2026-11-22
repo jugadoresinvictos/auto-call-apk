@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Purple ring border — full circle stroke, radius 50, center (54,54) -->
+    <path
+        android:pathData="M54,4 A50,50 0 0,1 54,104 A50,50 0 0,1 54,4 Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#8030F0"
+        android:strokeWidth="7"/>
+
+    <!-- === Satellite Dish === -->
+
+    <!-- Dish bowl main fill — light blue-gray parabolic bowl, opens upper-right -->
+    <path
+        android:pathData="M32,64
+            C32,44 48,30 68,34
+            C82,37 86,52 81,62
+            C76,73 62,80 50,77
+            C38,74 32,71 32,64 Z"
+        android:fillColor="#AABFCE"/>
+
+    <!-- Dish bowl mid-tone (inner depth) -->
+    <path
+        android:pathData="M36,64
+            C36,47 51,35 68,38
+            C79,40 82,53 78,62
+            C74,71 61,77 51,74
+            C41,71 36,69 36,64 Z"
+        android:fillColor="#94ADBF"/>
+
+    <!-- Dish bowl top highlight (lighter area, upper portion) -->
+    <path
+        android:pathData="M40,46
+            C47,36 59,33 70,37
+            C76,39 79,46 77,50
+            C71,41 60,37 50,40
+            C46,42 42,45 40,46 Z"
+        android:fillColor="#C8DCE8"
+        android:fillAlpha="0.90"/>
+
+    <!-- Dish bowl rim stroke -->
+    <path
+        android:pathData="M32,64
+            C32,44 48,30 68,34
+            C82,37 86,52 81,62
+            C76,73 62,80 50,77
+            C38,74 32,71 32,64 Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#607888"
+        android:strokeWidth="1.8"/>
+
+    <!-- Focal arm from dish center toward upper-right receiver -->
+    <path
+        android:pathData="M57,55 L71,42"
+        android:fillColor="#00000000"
+        android:strokeColor="#485868"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"/>
+
+    <!-- Secondary focal strut (angled slightly for realism) -->
+    <path
+        android:pathData="M60,52 L73,46"
+        android:fillColor="#00000000"
+        android:strokeColor="#485868"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"/>
+
+    <!-- Receiver head (small circle at focal point) -->
+    <path
+        android:pathData="M71,42 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0"
+        android:fillColor="#6888A0"/>
+
+    <!-- Receiver detail dot (center highlight) -->
+    <path
+        android:pathData="M71,42 m-1.5,0 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0"
+        android:fillColor="#90B0C8"/>
+
+    <!-- Support mast — from dish bottom-center down to base -->
+    <path
+        android:pathData="M57,74 L57,85"
+        android:fillColor="#00000000"
+        android:strokeColor="#405060"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"/>
+
+    <!-- Base left leg -->
+    <path
+        android:pathData="M57,85 L44,91"
+        android:fillColor="#00000000"
+        android:strokeColor="#405060"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"/>
+
+    <!-- Base right leg -->
+    <path
+        android:pathData="M57,85 L70,91"
+        android:fillColor="#00000000"
+        android:strokeColor="#405060"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"/>
+
+    <!-- Base platform -->
+    <path
+        android:pathData="M42,91 L72,91 L70,95 L44,95 Z"
+        android:fillColor="#384858"/>
+
+    <!-- Base platform top highlight -->
+    <path
+        android:pathData="M42,91 L72,91 L72,92.5 L42,92.5 Z"
+        android:fillColor="#506070"/>
+
+</vector>

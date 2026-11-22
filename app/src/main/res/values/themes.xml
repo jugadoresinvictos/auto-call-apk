@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AutoCall" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#4A9EFF</item>
+        <item name="colorPrimaryVariant">#1A6FCC</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#00D47E</item>
+        <item name="android:statusBarColor">#08080F</item>
+        <item name="android:navigationBarColor">#08080F</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="CardStyle">
+        <item name="android:background">@drawable/card_bg</item>
+        <item name="android:layout_marginBottom">16dp</item>
+        <item name="android:padding">20dp</item>
+    </style>
+</resources>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/download_dialog_bg"
+    android:paddingStart="28dp"
+    android:paddingEnd="28dp"
+    android:paddingTop="40dp"
+    android:paddingBottom="32dp"
+    android:gravity="center_horizontal">
+
+    <!-- Glow ring + icono descarga -->
+    <FrameLayout
+        android:layout_width="84dp"
+        android:layout_height="84dp"
+        android:layout_marginBottom="22dp">
+        <View
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:background="@drawable/circle_glow_ring"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="&#11015;"
+            android:textSize="34sp"
+            android:textColor="#B060FF"
+            android:gravity="center"/>
+    </FrameLayout>
+
+    <!-- Etiqueta -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="DESCARGANDO AUTOCALL"
+        android:textSize="9sp"
+        android:textColor="#3A2870"
+        android:letterSpacing="0.2"
+        android:layout_marginBottom="10dp"/>
+
+    <!-- Badge versión: v48.3 → v48.4 -->
+    <TextView
+        android:id="@+id/tvDownloadVersion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="13sp"
+        android:textColor="#CE93D8"
+        android:textStyle="bold"
+        android:fontFamily="monospace"
+        android:background="@drawable/badge_role"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="7dp"
+        android:paddingBottom="7dp"
+        android:layout_marginBottom="30dp"/>
+
+    <!-- Porcentaje grande -->
+    <TextView
+        android:id="@+id/tvPercent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0%"
+        android:textSize="68sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:fontFamily="monospace"
+        android:layout_marginBottom="20dp"/>
+
+    <!-- Barra de progreso -->
+    <ProgressBar
+        android:id="@+id/progressDownload"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="20dp"
+        android:max="100"
+        android:progress="0"
+        android:progressDrawable="@drawable/progress_bar_download"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- MB descargados / total -->
+    <TextView
+        android:id="@+id/tvDownloadInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Preparando descarga..."
+        android:textSize="13sp"
+        android:textColor="#5A5A90"
+        android:gravity="center"
+        android:layout_marginBottom="6dp"/>
+
+    <!-- Velocidad de descarga -->
+    <TextView
+        android:id="@+id/tvDownloadSpeed"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="12sp"
+        android:textColor="#32326A"
+        android:gravity="center"/>
+
+</LinearLayout>
