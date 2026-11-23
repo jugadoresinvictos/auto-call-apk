@@ -11,8 +11,8 @@ android {
         applicationId = "com.autocall"
         minSdk = 26
         targetSdk = 34
-        versionCode = 137
-        versionName = "50.19"
+        versionCode = 138
+        versionName = "50.20"
     }
 
     compileOptions {

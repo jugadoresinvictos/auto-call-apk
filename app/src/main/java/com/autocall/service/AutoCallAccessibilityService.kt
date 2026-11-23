@@ -178,16 +178,26 @@ class AutoCallAccessibilityService : AccessibilityService() {
         } catch (_: Exception) { false }
     }
 
-    // Activa el altavoz cuando la UI de llamada esté lista (via onAccessibilityEvent).
-    // Sin retries proactivos — el evento reactivo es más fiable que disparar en tiempos fijos.
+    // Activa el altavoz: reactivo (onAccessibilityEvent) + retries proactivos tardíos.
+    // Los retries empiezan a los 3s para que la llamada ya esté conectada.
     fun scheduleSpeakerClick() {
         pendingAutoSpeaker = true
         speakerCancelRunnable?.let { handler.removeCallbacks(it) }
+        for (delay in longArrayOf(3_000L, 5_000L, 8_000L, 12_000L, 18_000L)) {
+            handler.postDelayed({
+                if (pendingAutoSpeaker && clickSpeakerButton()) {
+                    pendingAutoSpeaker = false
+                    speakerCancelRunnable?.let { handler.removeCallbacks(it) }
+                }
+            }, delay)
+        }
         speakerCancelRunnable = Runnable { pendingAutoSpeaker = false }
-        handler.postDelayed(speakerCancelRunnable!!, 20_000L)
+        handler.postDelayed(speakerCancelRunnable!!, 25_000L)
     }
 
-    // Busca el botón de altavoz: 1º árbol de accesibilidad, 2º gesto por posición.
+    // Busca el botón de altavoz SOLO en el árbol de accesibilidad.
+    // NO usa fallback por posición — tapSpeakerButtonPosition() siempre devuelve true
+    // y causaría que pendingAutoSpeaker se desactivase prematuramente.
     private fun clickSpeakerButton(): Boolean {
         return try {
             for (window in getWindows()) {
@@ -203,7 +213,7 @@ class AutoCallAccessibilityService : AccessibilityService() {
                 if (found) return true
             }
             false
-        } catch (_: Exception) { false } || tapSpeakerButtonPosition()
+        } catch (_: Exception) { false }
     }
 
     private fun clickSpeakerInTree(node: AccessibilityNodeInfo?): Boolean {
