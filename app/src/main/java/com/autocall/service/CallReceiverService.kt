@@ -366,12 +366,6 @@ class CallReceiverService : Service() {
             AutoCallAccessibilityService.instance?.scheduleSpeakerClick()
                 ?: run { AutoCallAccessibilityService.pendingAutoSpeaker = true }
         }
-
-        if (wantSpeaker) {
-            for (delay in longArrayOf(1_000L, 2_500L, 5_000L, 8_000L, 12_000L, 18_000L)) {
-                mainHandler.postDelayed({ setCallAudioMode(speaker = true, mute = false) }, delay)
-            }
-        }
         if (wantMute) {
             mainHandler.postDelayed({ setCallAudioMode(speaker = false, mute = true) }, 700L)
         }

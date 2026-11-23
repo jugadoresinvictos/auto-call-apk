@@ -178,21 +178,13 @@ class AutoCallAccessibilityService : AccessibilityService() {
         } catch (_: Exception) { false }
     }
 
-    // Activa la búsqueda automática del botón de altavoz con intentos proactivos.
-    // La llamada necesita tiempo para conectarse antes de que se pueda cambiar el audio.
+    // Activa el altavoz cuando la UI de llamada esté lista (via onAccessibilityEvent).
+    // Sin retries proactivos — el evento reactivo es más fiable que disparar en tiempos fijos.
     fun scheduleSpeakerClick() {
         pendingAutoSpeaker = true
         speakerCancelRunnable?.let { handler.removeCallbacks(it) }
-        for (delay in longArrayOf(1500L, 3000L, 5000L, 8000L, 12000L)) {
-            handler.postDelayed({
-                if (pendingAutoSpeaker && clickSpeakerButton()) {
-                    pendingAutoSpeaker = false
-                    speakerCancelRunnable?.let { handler.removeCallbacks(it) }
-                }
-            }, delay)
-        }
         speakerCancelRunnable = Runnable { pendingAutoSpeaker = false }
-        handler.postDelayed(speakerCancelRunnable!!, 25_000L)
+        handler.postDelayed(speakerCancelRunnable!!, 20_000L)
     }
 
     // Busca el botón de altavoz: 1º árbol de accesibilidad, 2º gesto por posición.
