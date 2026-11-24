@@ -145,7 +145,10 @@ class CallReceiverService : Service() {
             if (loggedCallKeys.contains(key)) return@postDelayed
             val entry = queryCallLogEntry(num, start)
             when {
-                entry != null && entry.isVoicemail -> loggedCallKeys.add(key)
+                entry != null && entry.isVoicemail -> {
+                    loggedCallKeys.add(key)
+                    NtfyRepository.logDuration(num, code, 0L)
+                }
                 entry != null && wasAnswered(entry) -> {
                     loggedCallKeys.add(key)
                     NtfyRepository.logDuration(num, code, entry.duration)
@@ -178,7 +181,6 @@ class CallReceiverService : Service() {
                         loggedCallKeys.add(key)
                         NtfyRepository.logDuration(num, code, entry.duration)
                     }
-                    entry != null && entry.isVoicemail -> loggedCallKeys.add(key)
                     System.currentTimeMillis() - startMs > 300_000L -> return@Runnable
                     else -> schedulePollForCall(num, code, startMs, key, attempt + 1)
                 }
@@ -202,15 +204,15 @@ class CallReceiverService : Service() {
             val digits = number.replace(Regex("[^0-9]"), "").takeLast(7)
             contentResolver.query(
                 android.provider.CallLog.Calls.CONTENT_URI,
-                arrayOf(android.provider.CallLog.Calls.DURATION, android.provider.CallLog.Calls.FEATURES),
+                arrayOf(android.provider.CallLog.Calls.DURATION, android.provider.CallLog.Calls.TYPE),
                 "${android.provider.CallLog.Calls.NUMBER} LIKE ? AND ${android.provider.CallLog.Calls.DATE} >= ?",
-                arrayOf("%$digits", (afterMs - 10_000L).toString()),
+                arrayOf("%$digits", (afterMs - 30_000L).toString()),
                 "${android.provider.CallLog.Calls.DATE} DESC"
             )?.use { cur ->
                 if (cur.moveToFirst()) {
                     val dur  = cur.getLong(0)
-                    val feat = try { cur.getInt(1) } catch (_: Exception) { 0 }
-                    CallLogEntry(dur, (feat and 1) != 0)
+                    val type = try { cur.getInt(1) } catch (_: Exception) { 0 }
+                    CallLogEntry(dur, type == android.provider.CallLog.Calls.VOICEMAIL_TYPE)
                 } else null
             }
         } catch (_: Exception) { null }
