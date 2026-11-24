@@ -565,12 +565,12 @@ class CallReceiverService : Service() {
 
         // ── WindowManager params declarados ANTES del card (el anonymous object los referencia) ──
 
-        val cardW = dm.widthPixels - 20.dpf()
-        val cardH = dm.heightPixels / 2
-        val minW  = 180.dpf()
+        val cardW = (dm.widthPixels * 0.78f).toInt()
+        val cardH = 180.dpf()
+        val minW  = 160.dpf()
         val maxW  = dm.widthPixels
-        val minH  = 160.dpf()
-        val maxH  = dm.heightPixels - 80.dpf()
+        val minH  = 96.dpf()
+        val maxH  = dm.heightPixels - 60.dpf()
 
         val lp = WindowManager.LayoutParams(
             cardW, cardH,
@@ -582,8 +582,8 @@ class CallReceiverService : Service() {
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            x = 10.dpf()
-            y = 20.dpf()
+            x = (dm.widthPixels - cardW) / 2
+            y = 48.dpf()
         }
 
         // Root card — anonymous LinearLayout con ScaleGestureDetector para pinch-to-resize
@@ -610,63 +610,72 @@ class CallReceiverService : Service() {
             orientation = LinearLayout.VERTICAL
             background = GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM,
-                intArrayOf(Color.parseColor("#F20C0425"), Color.parseColor("#F2080218"))
+                intArrayOf(Color.parseColor("#F20E0528"), Color.parseColor("#F2060115"))
             ).apply {
-                cornerRadius = 20.dpf().toFloat()
-                setStroke(2.dpf(), Color.parseColor("#4A904FF0"))
+                cornerRadius = 22.dpf().toFloat()
+                setStroke(1.dpf(), Color.parseColor("#72904FF0"))
             }
-            elevation = 20.dpf().toFloat()
+            elevation = 28.dpf().toFloat()
         }
         cardRef = card
 
         // Handle bar
         val handle = FrameLayout(this).apply {
-            layoutParams = LinearLayout.LayoutParams(MATCH, 50.dpf())
-            background = GradientDrawable().apply {
-                setColor(Color.parseColor("#22FFFFFF"))
+            layoutParams = LinearLayout.LayoutParams(MATCH, 54.dpf())
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(Color.parseColor("#38FFFFFF"), Color.parseColor("#10FFFFFF"))
+            ).apply {
                 cornerRadii = floatArrayOf(
-                    20.dpf().toFloat(), 20.dpf().toFloat(),
-                    20.dpf().toFloat(), 20.dpf().toFloat(),
+                    22.dpf().toFloat(), 22.dpf().toFloat(),
+                    22.dpf().toFloat(), 22.dpf().toFloat(),
                     0f, 0f, 0f, 0f
                 )
             }
         }
-        // Drag pill
+        // Drag pill — pill redondeado y bien visible
         handle.addView(View(this).apply {
-            setBackgroundColor(Color.parseColor("#40FFFFFF"))
-            layoutParams = FrameLayout.LayoutParams(38.dpf(), 4.dpf()).apply {
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor("#80FFFFFF"))
+                cornerRadius = 3.dpf().toFloat()
+            }
+            layoutParams = FrameLayout.LayoutParams(50.dpf(), 4.dpf()).apply {
                 gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-                topMargin = 9.dpf()
+                topMargin = 7.dpf()
             }
         })
         // Phone label
         handle.addView(TextView(this).apply {
-            text = phoneNumber
+            text = "📞 $phoneNumber"
             textSize = 13f
-            setTextColor(Color.parseColor("#DDD0F8"))
+            setTextColor(Color.parseColor("#EED8FF"))
             typeface = android.graphics.Typeface.MONOSPACE
             setTypeface(typeface, android.graphics.Typeface.BOLD)
             gravity = Gravity.CENTER
-            layoutParams = FrameLayout.LayoutParams(MATCH, MATCH).apply { gravity = Gravity.CENTER }
-        })
-        // Minimize button "−" (second from right — detected in touch listener)
-        handle.addView(TextView(this).apply {
-            text = "−"
-            textSize = 22f
-            setTextColor(Color.parseColor("#60FFFFFF"))
-            gravity = Gravity.CENTER
-            layoutParams = FrameLayout.LayoutParams(46.dpf(), MATCH).apply {
-                gravity = Gravity.END
-                marginEnd = 46.dpf()
+            layoutParams = FrameLayout.LayoutParams(MATCH, MATCH).apply {
+                gravity = Gravity.CENTER
+                marginStart = 8.dpf()
+                marginEnd = 96.dpf()
             }
         })
-        // Close button "✕" (rightmost — detected in touch listener)
+        // Minimize button "⌃" (second from right)
+        handle.addView(TextView(this).apply {
+            text = "⌃"
+            textSize = 18f
+            setTextColor(Color.parseColor("#AAD0FF"))
+            gravity = Gravity.CENTER
+            layoutParams = FrameLayout.LayoutParams(48.dpf(), MATCH).apply {
+                gravity = Gravity.END
+                marginEnd = 48.dpf()
+            }
+        })
+        // Close button "✕" (rightmost)
         handle.addView(TextView(this).apply {
             text = "✕"
-            textSize = 17f
-            setTextColor(Color.parseColor("#60FFFFFF"))
+            textSize = 15f
+            setTextColor(Color.parseColor("#AAFFC0D0"))
             gravity = Gravity.CENTER
-            layoutParams = FrameLayout.LayoutParams(46.dpf(), MATCH).apply { gravity = Gravity.END }
+            layoutParams = FrameLayout.LayoutParams(48.dpf(), MATCH).apply { gravity = Gravity.END }
         })
         card.addView(handle)
 
@@ -683,10 +692,11 @@ class CallReceiverService : Service() {
             layoutParams = LinearLayout.LayoutParams(MATCH, 0, 1f)
         }
         val loadingTv = TextView(this).apply {
-            text = "Buscando..."
-            textSize = 14f
-            setTextColor(Color.parseColor("#80C0D8FF"))
+            text = "Buscando información..."
+            textSize = 13f
+            setTextColor(Color.parseColor("#80B8CCFF"))
             gravity = Gravity.CENTER
+            letterSpacing = 0.04f
         }
         loadingSection.addView(loadingTv)
         card.addView(loadingSection)
@@ -732,8 +742,8 @@ class CallReceiverService : Service() {
                 MotionEvent.ACTION_CANCEL -> { drag = false; true }
                 MotionEvent.ACTION_UP -> {
                     if (!drag) when {
-                        event.x >= handle.width - 46.dpf()  -> hideDoxCard()
-                        event.x >= handle.width - 92.dpf()  -> minimizeDoxCard()
+                        event.x >= handle.width - 48.dpf()  -> hideDoxCard()
+                        event.x >= handle.width - 96.dpf()  -> minimizeDoxCard()
                     }
                     drag = false; true
                 }
@@ -771,6 +781,18 @@ class CallReceiverService : Service() {
             loadingSection.visibility = View.GONE
             scrollView.visibility     = View.VISIBLE
             populateDoxRows(rows, response)
+            // Expansión animada al recibir datos si la ventana sigue compacta
+            val targetH = 260.dpf()
+            if (lp.height < targetH) {
+                android.animation.ValueAnimator.ofInt(lp.height, targetH).apply {
+                    duration = 220
+                    interpolator = android.view.animation.DecelerateInterpolator()
+                    addUpdateListener { anim ->
+                        lp.height = anim.animatedValue as Int
+                        if (doxView === card) try { wm.updateViewLayout(card, lp) } catch (_: Exception) {}
+                    }
+                }.start()
+            }
 
             // Enviar también por Telegram si está configurado
             val token = com.autocall.util.Prefs.getTgBotToken(this)
@@ -817,8 +839,8 @@ class CallReceiverService : Service() {
         // Construir mini-pill
         val pill = FrameLayout(this).apply {
             background = android.graphics.drawable.GradientDrawable().apply {
-                setColor(Color.parseColor("#EA080218"))
-                cornerRadius = 20.d().toFloat()
+                setColor(Color.parseColor("#EE0E0528"))
+                cornerRadius = 22.d().toFloat()
                 setStroke(1.d(), Color.parseColor("#80904FF0"))
             }
         }
