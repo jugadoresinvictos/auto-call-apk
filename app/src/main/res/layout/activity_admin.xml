@@ -2,21 +2,22 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#070714"
+    android:background="#050510"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingStart="18dp"
-        android:paddingEnd="18dp"
-        android:paddingBottom="40dp">
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="40dp"
+        android:layoutAnimation="@anim/layout_stagger">
 
-        <!-- ══ Cabecera ══ -->
+        <!-- ═══ TOP BAR ═══ -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="72dp"
+            android:layout_height="68dp"
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:layout_marginTop="12dp"
@@ -24,13 +25,13 @@
 
             <TextView
                 android:id="@+id/btnBack"
-                android:layout_width="46dp"
-                android:layout_height="46dp"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
                 android:text="&#8592;"
                 android:textSize="20sp"
-                android:textColor="#B060FF"
+                android:textColor="#A855F7"
                 android:gravity="center"
-                android:background="@drawable/card_bg"
+                android:background="@drawable/card_neural"
                 android:foreground="@drawable/ripple_card"
                 android:layout_marginEnd="14dp"
                 android:clickable="true"
@@ -41,7 +42,6 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical">
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -49,42 +49,50 @@
                     android:textSize="20sp"
                     android:textColor="#FFFFFF"
                     android:textStyle="bold"/>
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Configuraci&#243;n avanzada"
                     android:textSize="12sp"
-                    android:textColor="#3A3A65"/>
+                    android:textColor="#3D1878"/>
             </LinearLayout>
 
-            <LinearLayout
+            <FrameLayout
                 android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:gravity="center"
-                android:background="@drawable/card_admin">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="&#128274;"
-                    android:textSize="18sp"/>
-            </LinearLayout>
-
+                android:layout_height="42dp">
+                <View android:layout_width="42dp" android:layout_height="42dp"
+                    android:background="@drawable/circle_neural_glow"/>
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="&#128274;" android:textSize="18sp"
+                    android:gravity="center"/>
+            </FrameLayout>
         </LinearLayout>
 
-        <!-- Divisor -->
+        <!-- ═══ DIVISOR ═══ -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#12122A"
-            android:layout_marginBottom="18dp"/>
+            android:background="@drawable/divider_neural"
+            android:layout_marginBottom="20dp"/>
 
-        <!-- ══ Card código activo ══ -->
+        <!-- ═══ LABEL VINCULACIÓN ═══ -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="C&#211;DIGO DE VINCULACI&#211;N"
+            android:textSize="10sp"
+            android:textColor="#7C3AED"
+            android:letterSpacing="0.14"
+            android:layout_marginBottom="10dp"
+            android:layout_marginStart="2dp"/>
+
+        <!-- ═══ CARD CÓDIGO ACTIVO ═══ -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/card_admin"
+            android:background="@drawable/card_neural_code"
             android:padding="22dp"
             android:layout_marginBottom="12dp">
 
@@ -93,29 +101,15 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginBottom="20dp">
-
-                <LinearLayout
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:gravity="center"
-                    android:background="@drawable/circle_logo"
-                    android:layout_marginEnd="10dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="&#128279;"
-                        android:textSize="14sp"/>
-                </LinearLayout>
+                android:layout_marginBottom="16dp">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="C&#211;DIGO DE VINCULACI&#211;N"
-                    android:textSize="10sp"
-                    android:textColor="#B060FF"
-                    android:letterSpacing="0.12"/>
+                    android:text="C&#243;digo activo del sistema"
+                    android:textSize="12sp"
+                    android:textColor="#4A2A7A"/>
 
                 <TextView
                     android:id="@+id/tvAdminRoleBadge"
@@ -123,12 +117,10 @@
                     android:layout_height="wrap_content"
                     android:text="Dispositivo A"
                     android:textSize="10sp"
-                    android:textColor="#CE93D8"
-                    android:background="@drawable/badge_role"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:paddingTop="3dp"
-                    android:paddingBottom="3dp"/>
+                    android:textColor="#A855F7"
+                    android:background="@drawable/card_neural"
+                    android:paddingStart="10dp" android:paddingEnd="10dp"
+                    android:paddingTop="4dp" android:paddingBottom="4dp"/>
             </LinearLayout>
 
             <TextView
@@ -150,84 +142,64 @@
                 android:layout_height="wrap_content"
                 android:text="servidor propio"
                 android:textSize="11sp"
-                android:textColor="#4A2A70"
+                android:textColor="#4A2A7A"
                 android:gravity="center"
                 android:fontFamily="monospace"
                 android:layout_marginBottom="20dp"/>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="#2D1A5E" android:layout_marginBottom="20dp"/>
 
             <LinearLayout
                 android:id="@+id/btnCopyAdminCode"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:gravity="center"
-                android:background="@drawable/btn_ghost"
+                android:background="@drawable/btn_neural_outline"
                 android:foreground="@drawable/ripple_btn"
                 android:clickable="true"
                 android:focusable="true"
                 android:orientation="horizontal">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="&#128203;"
-                    android:textSize="16sp"
-                    android:layout_marginEnd="8dp"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Copiar c&#243;digo"
-                    android:textSize="13sp"
-                    android:textColor="#CE93D8"
-                    android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="&#128203;" android:textSize="16sp" android:layout_marginEnd="8dp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Copiar c&#243;digo" android:textSize="13sp"
+                    android:textColor="#A855F7" android:textStyle="bold"/>
             </LinearLayout>
         </LinearLayout>
 
-        <!-- ══ Card cambiar código ══ -->
+        <!-- ═══ LABEL CAMBIAR CÓDIGO ═══ -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CAMBIAR C&#211;DIGO"
+            android:textSize="10sp"
+            android:textColor="#7C3AED"
+            android:letterSpacing="0.14"
+            android:layout_marginBottom="10dp"
+            android:layout_marginStart="2dp"/>
+
+        <!-- ═══ CARD CAMBIAR CÓDIGO ═══ -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/card_bg"
+            android:background="@drawable/card_neural"
             android:padding="22dp"
             android:layout_marginBottom="12dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="18dp">
-                <LinearLayout
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:gravity="center"
-                    android:background="@drawable/circle_logo"
-                    android:layout_marginEnd="10dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="&#128260;"
-                        android:textSize="14sp"/>
-                </LinearLayout>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="CAMBIAR C&#211;DIGO"
-                    android:textSize="10sp"
-                    android:textColor="#B060FF"
-                    android:letterSpacing="0.14"/>
-            </LinearLayout>
 
             <EditText
                 android:id="@+id/etAdminNewCode"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="52dp"
                 android:inputType="textCapCharacters"
                 android:maxLength="12"
                 android:textSize="22sp"
                 android:textColor="#FFFFFF"
                 android:hint="Nuevo c&#243;digo..."
-                android:background="@drawable/input_dark"
-                android:padding="16dp"
+                android:textColorHint="#3D1878"
+                android:background="@drawable/input_neural"
+                android:paddingStart="16dp" android:paddingEnd="16dp"
                 android:fontFamily="monospace"
                 android:letterSpacing="0.3"
                 android:layout_marginBottom="16dp"/>
@@ -243,18 +215,15 @@
                     android:layout_height="50dp"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:background="@drawable/btn_ghost"
+                    android:background="@drawable/btn_neural_outline"
                     android:foreground="@drawable/ripple_btn"
                     android:layout_marginEnd="10dp"
                     android:clickable="true"
                     android:focusable="true"
                     android:orientation="horizontal">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="&#127922;  Aleatorio"
-                        android:textSize="13sp"
-                        android:textColor="#CE93D8"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="&#127922;  Aleatorio" android:textSize="13sp"
+                        android:textColor="#A855F7"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -263,18 +232,14 @@
                     android:layout_height="50dp"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:background="@drawable/btn_admin"
+                    android:background="@drawable/btn_neural_primary"
                     android:foreground="@drawable/ripple_btn"
                     android:clickable="true"
                     android:focusable="true"
                     android:orientation="horizontal">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Guardar"
-                        android:textSize="13sp"
-                        android:textColor="#FFFFFF"
-                        android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Guardar" android:textSize="13sp"
+                        android:textColor="#FFFFFF" android:textStyle="bold"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -284,236 +249,164 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:layout_marginTop="14dp">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="&#9432;"
-                    android:textSize="13sp"
-                    android:textColor="#3A3A65"
-                    android:layout_marginEnd="8dp"/>
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="&#9432;" android:textSize="13sp"
+                    android:textColor="#3D1878" android:layout_marginEnd="8dp"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Ambos dispositivos deben usar el mismo c&#243;digo."
-                    android:textSize="11sp"
-                    android:textColor="#2A2A45"/>
+                    android:textSize="11sp" android:textColor="#3D1878"/>
             </LinearLayout>
         </LinearLayout>
 
-        <!-- ══ Historial de llamadas (card acción) ══ -->
+        <!-- ═══ LABEL ACCESOS ═══ -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ACCESOS R&#193;PIDOS"
+            android:textSize="10sp"
+            android:textColor="#7C3AED"
+            android:letterSpacing="0.14"
+            android:layout_marginBottom="10dp"
+            android:layout_marginStart="2dp"/>
+
+        <!-- ═══ HISTORIAL DE LLAMADAS ═══ -->
         <LinearLayout
             android:id="@+id/btnCallHistory"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:background="@drawable/card_admin"
+            android:background="@drawable/card_neural_elevated"
             android:foreground="@drawable/ripple_card"
-            android:paddingStart="20dp"
-            android:paddingEnd="18dp"
-            android:paddingTop="18dp"
-            android:paddingBottom="18dp"
-            android:layout_marginBottom="12dp"
+            android:paddingStart="20dp" android:paddingEnd="18dp"
+            android:paddingTop="18dp" android:paddingBottom="18dp"
+            android:layout_marginBottom="10dp"
             android:clickable="true"
             android:focusable="true">
 
-            <LinearLayout
-                android:layout_width="46dp"
-                android:layout_height="46dp"
-                android:gravity="center"
-                android:background="@drawable/circle_logo"
+            <FrameLayout android:layout_width="46dp" android:layout_height="46dp"
                 android:layout_marginEnd="16dp">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="&#128222;"
-                    android:textSize="20sp"/>
+                <View android:layout_width="46dp" android:layout_height="46dp"
+                    android:background="@drawable/circle_neural_glow"/>
+                <TextView android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:text="&#128222;" android:textSize="20sp" android:gravity="center"/>
+            </FrameLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Historial de llamadas" android:textSize="15sp"
+                    android:textColor="#FFFFFF" android:textStyle="bold" android:layout_marginBottom="3dp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Gr&#225;ficas, duraci&#243;n y registros" android:textSize="12sp"
+                    android:textColor="#4A2A7A"/>
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Historial de llamadas"
-                    android:textSize="15sp"
-                    android:textColor="#FFFFFF"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="3dp"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Gr&#225;ficas, duraci&#243;n y registros"
-                    android:textSize="12sp"
-                    android:textColor="#6030C0"/>
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="&#8250;"
-                android:textSize="28sp"
-                android:textColor="#B060FF"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="&#8250;" android:textSize="28sp" android:textColor="#A855F7"/>
         </LinearLayout>
 
-        <!-- ══ Contabilidad / Cobros ══ -->
+        <!-- ═══ CONTABILIDAD ═══ -->
         <LinearLayout
             android:id="@+id/btnContabilidad"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:background="@drawable/card_admin"
+            android:background="@drawable/card_neural_elevated"
             android:foreground="@drawable/ripple_card"
-            android:paddingStart="20dp"
-            android:paddingEnd="18dp"
-            android:paddingTop="18dp"
-            android:paddingBottom="18dp"
+            android:paddingStart="20dp" android:paddingEnd="18dp"
+            android:paddingTop="18dp" android:paddingBottom="18dp"
             android:layout_marginBottom="12dp"
             android:clickable="true"
             android:focusable="true">
 
-            <LinearLayout
-                android:layout_width="46dp"
-                android:layout_height="46dp"
-                android:gravity="center"
-                android:background="@drawable/circle_logo"
+            <FrameLayout android:layout_width="46dp" android:layout_height="46dp"
                 android:layout_marginEnd="16dp">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="&#128176;"
-                    android:textSize="20sp"/>
+                <View android:layout_width="46dp" android:layout_height="46dp"
+                    android:background="@drawable/circle_neural_glow"/>
+                <TextView android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:text="&#128176;" android:textSize="20sp" android:gravity="center"/>
+            </FrameLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Contabilidad" android:textSize="15sp"
+                    android:textColor="#FFFFFF" android:textStyle="bold" android:layout_marginBottom="3dp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Cobros pendientes y pagados" android:textSize="12sp"
+                    android:textColor="#4A2A7A"/>
             </LinearLayout>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="&#8250;" android:textSize="28sp" android:textColor="#A855F7"/>
+        </LinearLayout>
+
+        <!-- ═══ LABEL SEGURIDAD ═══ -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SEGURIDAD"
+            android:textSize="10sp"
+            android:textColor="#7C3AED"
+            android:letterSpacing="0.14"
+            android:layout_marginBottom="10dp"
+            android:layout_marginStart="2dp"/>
+
+        <!-- ═══ CARD SEGURIDAD ═══ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/card_neural"
+            android:padding="22dp"
+            android:layout_marginBottom="12dp">
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="PIN de acceso al panel" android:textSize="15sp"
+                    android:textColor="#FFFFFF" android:textStyle="bold" android:layout_marginBottom="4dp"/>
                 <TextView
+                    android:id="@+id/tvPinMasked"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Contabilidad"
-                    android:textSize="15sp"
-                    android:textColor="#FFFFFF"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="3dp"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Cobros pendientes y pagados"
-                    android:textSize="12sp"
-                    android:textColor="#6030C0"/>
+                    android:text="&#8226;&#8226;&#8226;&#8226;"
+                    android:textSize="18sp"
+                    android:textColor="#3D1878"
+                    android:letterSpacing="0.3"/>
             </LinearLayout>
 
-            <TextView
+            <LinearLayout
+                android:id="@+id/btnChangePIN"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="&#8250;"
-                android:textSize="28sp"
-                android:textColor="#B060FF"/>
-        </LinearLayout>
-
-        <!-- ══ Card seguridad ══ -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/card_bg"
-            android:padding="22dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="18dp">
-                <LinearLayout
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:gravity="center"
-                    android:background="@drawable/circle_logo"
-                    android:layout_marginEnd="10dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="&#128274;"
-                        android:textSize="14sp"/>
-                </LinearLayout>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="SEGURIDAD"
-                    android:textSize="10sp"
-                    android:textColor="#B060FF"
-                    android:letterSpacing="0.14"/>
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="PIN de acceso al panel"
-                        android:textSize="15sp"
-                        android:textColor="#FFFFFF"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
-
-                    <TextView
-                        android:id="@+id/tvPinMasked"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="&#8226;&#8226;&#8226;&#8226;"
-                        android:textSize="18sp"
-                        android:textColor="#3A3A65"
-                        android:letterSpacing="0.3"/>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/btnChangePIN"
-                    android:layout_width="wrap_content"
-                    android:layout_height="46dp"
-                    android:gravity="center"
-                    android:background="@drawable/btn_ghost"
-                    android:foreground="@drawable/ripple_btn"
-                    android:paddingStart="18dp"
-                    android:paddingEnd="18dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:orientation="horizontal">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Cambiar PIN"
-                        android:textSize="12sp"
-                        android:textColor="#CE93D8"/>
-                </LinearLayout>
+                android:layout_height="46dp"
+                android:gravity="center"
+                android:background="@drawable/btn_neural_outline"
+                android:foreground="@drawable/ripple_btn"
+                android:paddingStart="18dp" android:paddingEnd="18dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="horizontal">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Cambiar PIN" android:textSize="12sp"
+                    android:textColor="#A855F7"/>
             </LinearLayout>
         </LinearLayout>
 
-        <!-- ══ Card Telegram DOX — EXCLUSIVO ══ -->
+        <!-- ═══ TELEGRAM DOX (sección exclusiva — mantiene identidad azul) ═══ -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:background="@drawable/card_tg_dox"
-            android:layout_marginTop="12dp">
+            android:layout_marginTop="4dp">
 
             <!-- Header strip -->
             <LinearLayout
@@ -531,71 +424,38 @@
                     android:gravity="center"
                     android:background="@drawable/circle_tg"
                     android:layout_marginEnd="14dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="&#128225;"
-                        android:textSize="18sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="&#128225;" android:textSize="18sp"/>
                 </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="TELEGRAM DOX"
-                        android:textSize="12sp"
-                        android:textColor="#5AABFF"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.1"/>
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Intel &amp; alertas en tiempo real"
-                        android:textSize="10sp"
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="TELEGRAM DOX" android:textSize="12sp"
+                        android:textColor="#5AABFF" android:textStyle="bold" android:letterSpacing="0.1"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Intel &amp; alertas en tiempo real" android:textSize="10sp"
                         android:textColor="#1A3870"/>
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="EXCLUSIVO"
-                    android:textSize="8sp"
-                    android:textColor="#DCA000"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.2"
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="EXCLUSIVO" android:textSize="8sp" android:textColor="#DCA000"
+                    android:textStyle="bold" android:letterSpacing="0.2"
                     android:background="@drawable/badge_exclusivo"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:paddingTop="4dp"
-                    android:paddingBottom="4dp"/>
+                    android:paddingStart="8dp" android:paddingEnd="8dp"
+                    android:paddingTop="4dp" android:paddingBottom="4dp"/>
             </LinearLayout>
 
-            <!-- Divider -->
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
+            <View android:layout_width="match_parent" android:layout_height="1dp"
                 android:background="#0C1848"/>
 
             <!-- Content -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="20dp">
 
-                <!-- Bot Token label -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="BOT TOKEN"
-                    android:textSize="9sp"
-                    android:textColor="#1E3A70"
-                    android:letterSpacing="0.14"
-                    android:layout_marginBottom="6dp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="BOT TOKEN" android:textSize="9sp" android:textColor="#1E3A70"
+                    android:letterSpacing="0.14" android:layout_marginBottom="6dp"/>
 
                 <EditText
                     android:id="@+id/etTgBotToken"
@@ -607,22 +467,14 @@
                     android:hint="123456789:ABC-DeFGhijkLMN..."
                     android:textColorHint="#18284A"
                     android:background="@drawable/input_tg_field"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="14dp"
-                    android:paddingTop="13dp"
-                    android:paddingBottom="13dp"
+                    android:paddingStart="14dp" android:paddingEnd="14dp"
+                    android:paddingTop="13dp" android:paddingBottom="13dp"
                     android:fontFamily="monospace"
                     android:layout_marginBottom="16dp"/>
 
-                <!-- Chat ID label -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="CHAT ID"
-                    android:textSize="9sp"
-                    android:textColor="#1E3A70"
-                    android:letterSpacing="0.14"
-                    android:layout_marginBottom="6dp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="CHAT ID" android:textSize="9sp" android:textColor="#1E3A70"
+                    android:letterSpacing="0.14" android:layout_marginBottom="6dp"/>
 
                 <EditText
                     android:id="@+id/etTgChatId"
@@ -634,17 +486,12 @@
                     android:hint="123456789"
                     android:textColorHint="#18284A"
                     android:background="@drawable/input_tg_field"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="14dp"
-                    android:paddingTop="13dp"
-                    android:paddingBottom="13dp"
+                    android:paddingStart="14dp" android:paddingEnd="14dp"
+                    android:paddingTop="13dp" android:paddingBottom="13dp"
                     android:fontFamily="monospace"
                     android:layout_marginBottom="20dp"/>
 
-                <!-- Buttons -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
                     <LinearLayout
@@ -659,14 +506,9 @@
                         android:clickable="true"
                         android:focusable="true"
                         android:orientation="horizontal">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="&#128190;  GUARDAR"
-                            android:textSize="12sp"
-                            android:textColor="#FFFFFF"
-                            android:textStyle="bold"
-                            android:letterSpacing="0.04"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="&#128190;  GUARDAR" android:textSize="12sp"
+                            android:textColor="#FFFFFF" android:textStyle="bold" android:letterSpacing="0.04"/>
                     </LinearLayout>
 
                     <LinearLayout
@@ -680,38 +522,22 @@
                         android:clickable="true"
                         android:focusable="true"
                         android:orientation="horizontal">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="&#128226;  PROBAR"
-                            android:textSize="12sp"
-                            android:textColor="#2878F0"
-                            android:textStyle="bold"
-                            android:letterSpacing="0.04"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="&#128226;  PROBAR" android:textSize="12sp"
+                            android:textColor="#2878F0" android:textStyle="bold" android:letterSpacing="0.04"/>
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Note -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
                     android:layout_marginTop="14dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="&#8505;"
-                        android:textSize="11sp"
-                        android:textColor="#112048"
-                        android:layout_marginEnd="7dp"/>
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="&#8505;" android:textSize="11sp"
+                        android:textColor="#112048" android:layout_marginEnd="7dp"/>
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Los datos DOX de cada llamada se reenviar&#225;n a tu chat de Telegram."
-                        android:textSize="10sp"
-                        android:textColor="#0E1E40"/>
+                        android:textSize="10sp" android:textColor="#0E1E40"/>
                 </LinearLayout>
 
             </LinearLayout>

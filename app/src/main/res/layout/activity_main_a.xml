@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#070714"
+    android:background="#050510"
     android:fillViewport="true">
 
     <LinearLayout
@@ -11,34 +11,37 @@
         android:orientation="vertical"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
-        android:paddingBottom="32dp">
+        android:paddingBottom="32dp"
+        android:layoutAnimation="@anim/layout_stagger">
 
-        <!-- ══ Top bar ══ -->
+        <!-- ═══ TOP BAR ═══ -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="64dp"
+            android:layout_height="68dp"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="6dp">
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="8dp">
 
             <TextView
                 android:id="@+id/btnBack"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
                 android:text="&#8592;"
                 android:textSize="20sp"
-                android:textColor="#4A90FF"
+                android:textColor="#A855F7"
                 android:gravity="center"
-                android:background="@drawable/card_bg"
-                android:layout_marginEnd="14dp"/>
+                android:background="@drawable/card_neural"
+                android:foreground="@drawable/ripple_card"
+                android:layout_marginEnd="14dp"
+                android:clickable="true"
+                android:focusable="true"/>
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical">
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -46,72 +49,75 @@
                     android:textSize="20sp"
                     android:textColor="#FFFFFF"
                     android:textStyle="bold"/>
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="El que tiene los contactos"
+                    android:text="Env&#237;a n&#250;meros al Dispositivo B"
                     android:textSize="12sp"
-                    android:textColor="#6A6A95"/>
+                    android:textColor="#3D1878"/>
             </LinearLayout>
 
             <TextView
                 android:id="@+id/tvAppVersion"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="v40.0"
+                android:text="v&#8212;"
                 android:textSize="10sp"
-                android:textColor="#2A2A50"
-                android:background="@drawable/card_bg"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp"
-                android:paddingTop="5dp"
-                android:paddingBottom="5dp"/>
+                android:textColor="#3D1878"
+                android:background="@drawable/card_neural"
+                android:paddingStart="10dp" android:paddingEnd="10dp"
+                android:paddingTop="5dp" android:paddingBottom="5dp"/>
         </LinearLayout>
 
-        <!-- Divisor -->
+        <!-- ═══ DIVISOR ═══ -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#12122A"
+            android:background="@drawable/divider_neural"
             android:layout_marginBottom="20dp"/>
 
-        <!-- ══ Card código ══ -->
+        <!-- ═══ LABEL CÓDIGO ═══ -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="C&#211;DIGO DE VINCULACI&#211;N"
+            android:textSize="10sp"
+            android:textColor="#7C3AED"
+            android:letterSpacing="0.14"
+            android:layout_marginBottom="10dp"
+            android:layout_marginStart="2dp"/>
+
+        <!-- ═══ CARD CÓDIGO ═══ -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/card_blue"
-            android:padding="24dp"
-            android:layout_marginBottom="14dp">
+            android:background="@drawable/card_neural_code"
+            android:padding="26dp"
+            android:layout_marginBottom="20dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginBottom="16dp">
-
+                android:layout_marginBottom="20dp">
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="C&#211;DIGO DE VINCULACI&#211;N"
-                    android:textSize="10sp"
-                    android:textColor="#4A90FF"
-                    android:letterSpacing="0.14"/>
-
+                    android:text="Muestra este c&#243;digo al Dispositivo B"
+                    android:textSize="12sp"
+                    android:textColor="#4A2A7A"/>
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="&#11044; Listo"
                     android:textSize="10sp"
-                    android:textColor="#00E085"
-                    android:background="@drawable/badge_active"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:paddingTop="3dp"
-                    android:paddingBottom="3dp"/>
+                    android:textColor="#00D6A0"
+                    android:background="@drawable/badge_neural_active"
+                    android:paddingStart="8dp" android:paddingEnd="8dp"
+                    android:paddingTop="3dp" android:paddingBottom="3dp"/>
             </LinearLayout>
 
             <TextView
@@ -119,98 +125,101 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="------"
-                android:textSize="38sp"
+                android:textSize="46sp"
                 android:textColor="#FFFFFF"
                 android:textStyle="bold"
                 android:letterSpacing="0.5"
                 android:gravity="center"
                 android:fontFamily="monospace"
-                android:layout_marginBottom="10dp"/>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Abre AUTO CALLER en el Dispositivo B e ingresa este c&#243;digo"
-                android:textSize="12sp"
-                android:textColor="#4A6A90"
-                android:gravity="center"
                 android:layout_marginBottom="20dp"/>
 
-            <TextView
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#2D1A5E"
+                android:layout_marginBottom="20dp"/>
+
+            <LinearLayout
                 android:id="@+id/btnCopyCode"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:text="&#128203;  Copiar c&#243;digo"
-                android:textSize="14sp"
-                android:textColor="#FFFFFF"
-                android:textStyle="bold"
-                android:gravity="center"
-                android:background="@drawable/btn_blue"
-                android:clickable="true"
-                android:focusable="true"/>
-        </LinearLayout>
-
-        <!-- ══ Card botón flotante ══ -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/card_bg"
-            android:padding="22dp"
-            android:layout_marginBottom="14dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="BOT&#211;N FLOTANTE"
-                android:textSize="10sp"
-                android:textColor="#4A90FF"
-                android:letterSpacing="0.14"
-                android:layout_marginBottom="16dp"/>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Activar bot&#243;n flotante"
-                        android:textSize="15sp"
-                        android:textColor="#FFFFFF"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="4dp"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Aparece sobre otras apps para enviar n&#250;meros"
-                        android:textSize="12sp"
-                        android:textColor="#8A8AB0"/>
-                </LinearLayout>
-
-                <Switch
-                    android:id="@+id/switchFloating"
+                android:gravity="center"
+                android:background="@drawable/btn_neural_primary"
+                android:foreground="@drawable/ripple_btn"
+                android:clickable="true"
+                android:focusable="true">
+                <TextView
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
+                    android:layout_height="wrap_content"
+                    android:text="&#128203;"
+                    android:textSize="16sp"
+                    android:layout_marginEnd="8dp"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Copiar c&#243;digo"
+                    android:textSize="14sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"/>
             </LinearLayout>
         </LinearLayout>
 
-        <!-- ══ Aviso accesibilidad ══ -->
+        <!-- ═══ LABEL FLOTANTE ═══ -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BOT&#211;N FLOTANTE"
+            android:textSize="10sp"
+            android:textColor="#7C3AED"
+            android:letterSpacing="0.14"
+            android:layout_marginBottom="10dp"
+            android:layout_marginStart="2dp"/>
+
+        <!-- ═══ CARD FLOTANTE ═══ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/card_neural"
+            android:padding="22dp"
+            android:layout_marginBottom="14dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Activar bot&#243;n flotante"
+                    android:textSize="15sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="4dp"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Aparece sobre otras apps para enviar n&#250;meros"
+                    android:textSize="12sp"
+                    android:textColor="#64647A"/>
+            </LinearLayout>
+
+            <Switch
+                android:id="@+id/switchFloating"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <!-- ═══ AVISO ACCESIBILIDAD ═══ -->
         <LinearLayout
             android:id="@+id/cardAccessibilityWarning"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/card_orange"
+            android:background="@drawable/card_neural_warning"
             android:padding="18dp"
             android:layout_marginBottom="14dp"
             android:visibility="gone">
@@ -221,73 +230,66 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:layout_marginBottom="10dp">
-
                 <TextView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:text="&#9888;"
-                    android:textSize="14sp"
-                    android:textColor="#FF7730"
-                    android:gravity="center"
+                    android:layout_width="22dp" android:layout_height="22dp"
+                    android:text="&#9888;" android:textSize="14sp"
+                    android:textColor="#F59E0B" android:gravity="center"
                     android:layout_marginEnd="10dp"/>
-
                 <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="ACCESIBILIDAD DESACTIVADA"
-                    android:textSize="10sp"
-                    android:textColor="#FF7730"
+                    android:textSize="10sp" android:textColor="#F59E0B"
                     android:letterSpacing="0.1"/>
             </LinearLayout>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="El servicio de accesibilidad est&#225; desactivado. Android lo deshabilita al instalar actualizaciones. El bot&#243;n flotante no detectar&#225; n&#250;meros hasta reactivarlo."
+                android:text="El servicio de accesibilidad est&#225; desactivado. El bot&#243;n flotante no detectar&#225; n&#250;meros hasta reactivarlo."
                 android:textSize="13sp"
-                android:textColor="#CCCCCC"
+                android:textColor="#A1A1B5"
                 android:layout_marginBottom="14dp"/>
 
-            <TextView
+            <LinearLayout
                 android:id="@+id/btnOpenAccessibility"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:text="Activar accesibilidad ahora"
-                android:textSize="13sp"
-                android:textColor="#FFFFFF"
-                android:textStyle="bold"
+                android:orientation="horizontal"
                 android:gravity="center"
-                android:background="@drawable/btn_orange"
+                android:background="@drawable/btn_neural_warning"
+                android:foreground="@drawable/ripple_btn"
                 android:clickable="true"
-                android:focusable="true"/>
+                android:focusable="true">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Activar accesibilidad ahora"
+                    android:textSize="13sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"/>
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- ══ Info hint ══ -->
+        <!-- ═══ INFO ═══ -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:background="@drawable/card_bg"
+            android:background="@drawable/card_neural"
             android:padding="18dp"
             android:gravity="center_vertical">
-
             <TextView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:text="&#9432;"
-                android:textSize="14sp"
-                android:textColor="#4A90FF"
-                android:gravity="center"
+                android:layout_width="22dp" android:layout_height="22dp"
+                android:text="&#9432;" android:textSize="14sp"
+                android:textColor="#7C3AED" android:gravity="center"
                 android:layout_marginEnd="12dp"/>
-
             <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Con el bot&#243;n activo, arr&#225;stralo sobre cualquier n&#250;mero en pantalla y t&#243;calo para enviar la llamada al Dispositivo B."
                 android:textSize="12sp"
-                android:textColor="#8A8AB0"/>
+                android:textColor="#64647A"/>
         </LinearLayout>
 
     </LinearLayout>
