@@ -1731,6 +1731,36 @@ button:disabled{{opacity:.7;cursor:not-allowed;transform:none}}
   color:rgba(144,64,240,.3);font-size:11px;
   animation:cardIn .7s .45s cubic-bezier(.22,1,.36,1) both}}
 .line::before,.line::after{{content:'';flex:1;height:1px;background:var(--brd)}}
+
+/* ── Autofill — mantener fondo oscuro ── */
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus {{
+  -webkit-box-shadow:0 0 0 1000px rgba(10,6,32,.98) inset,
+                     0 0 0 3px rgba(144,64,240,.18);
+  -webkit-text-fill-color:#EEE8FF;
+  caret-color:#EEE8FF;
+  transition:background-color 9999s ease-in-out 0s;
+}}
+
+/* ── Typing sparks ── */
+@keyframes kspFloat{{
+  0%{{transform:translate(0,0) scale(1);opacity:1}}
+  100%{{transform:translate(var(--kx),var(--ky)) scale(0);opacity:0}}
+}}
+.ksp{{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;
+  background:radial-gradient(circle,#F0C0FF 0%,#A040FF 55%,transparent 100%);
+  box-shadow:0 0 6px 2px rgba(176,96,255,.5)}}
+
+/* ── Input pulse per keystroke ── */
+@keyframes inpPulse{{
+  0%{{box-shadow:0 0 0 3px rgba(144,64,240,.18),0 0 28px rgba(176,96,255,.5)}}
+  100%{{box-shadow:0 0 0 3px rgba(144,64,240,.18),0 0 24px rgba(144,64,240,.1)}}
+}}
+.field input.kpulse{{
+  border-color:#C080FF !important;
+  animation:inpPulse .35s ease-out forwards !important;
+}}
 </style></head><body>
 <div class="aurora">
   <div class="blob blob1"></div>
@@ -1797,6 +1827,42 @@ document.getElementById('loginForm').addEventListener('submit',function(){{
   b.innerHTML='<span class="spin"></span>';
 }});
 {"document.getElementById('box').classList.add('shake');" if error else ""}
+
+/* ── Typing effect: sparks + border pulse ── */
+(function(){{
+  function spawnSparks(inp){{
+    var rect=inp.getBoundingClientRect();
+    var n=Math.floor(Math.random()*3)+2;
+    for(var i=0;i<n;i++){{
+      var s=document.createElement('span');
+      s.className='ksp';
+      var size=Math.random()*5+2;
+      var x=rect.left+Math.random()*rect.width;
+      var y=rect.top+rect.height*.6;
+      var dx=(Math.random()-.5)*70;
+      var dy=-(Math.random()*55+25);
+      var dur=(Math.random()*.35+.45).toFixed(2);
+      s.style.cssText='width:'+size+'px;height:'+size+'px;'
+        +'left:'+x+'px;top:'+y+'px;'
+        +'--kx:'+dx+'px;--ky:'+dy+'px;'
+        +'animation:kspFloat '+dur+'s cubic-bezier(.4,.8,.6,1) forwards;';
+      document.body.appendChild(s);
+      setTimeout(function(el){{el.remove();}},700,s);
+    }}
+  }}
+  ['u','p'].forEach(function(id){{
+    var inp=document.getElementById(id);
+    if(!inp)return;
+    inp.addEventListener('input',function(){{
+      spawnSparks(inp);
+      inp.classList.remove('kpulse');
+      void inp.offsetWidth;
+      inp.classList.add('kpulse');
+      clearTimeout(inp._kt);
+      inp._kt=setTimeout(function(){{inp.classList.remove('kpulse');}},350);
+    }});
+  }});
+}})();
 </script>
 </body></html>"""
 
