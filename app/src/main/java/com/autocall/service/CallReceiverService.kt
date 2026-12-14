@@ -98,12 +98,15 @@ class CallReceiverService : Service() {
                     offhookCode    = lastCalledCode
                     offhookStartMs = pollStartMs
                     answerMs       = System.currentTimeMillis()
+                    Prefs.saveCallInProgress(this@CallReceiverService, offhookNum, offhookCode, answerMs)
                 }
                 TelephonyManager.EXTRA_STATE_IDLE -> {
                     if (!wasOffhook) {
                         if (outgoingCallPending) {
                             outgoingCallPending = false
                             cancelPoll()
+                            Prefs.clearCallInProgress(this@CallReceiverService)
+                            Prefs.clearLastCall(this@CallReceiverService)
                             val num  = lastCalledNumber
                             val code = lastCalledCode
                             if (num.isNotEmpty()) {
@@ -125,6 +128,8 @@ class CallReceiverService : Service() {
                     answerMs = 0L
                     if (num.isEmpty()) return
                     cancelPoll()
+                    Prefs.clearCallInProgress(this@CallReceiverService)
+                    Prefs.clearLastCall(this@CallReceiverService)
                     scheduleDefinitiveCheck(num, code, start, retriesLeft = 20, appFallbackSec = appSec)
                 }
             }
@@ -172,12 +177,11 @@ class CallReceiverService : Service() {
     }
 
     private fun schedulePollForCall(num: String, code: String, startMs: Long, key: String, attempt: Int) {
-        if (attempt > 55) return
         val r = Runnable {
             if (!loggedCallKeys.contains(key)) {
                 val entry = queryCallLogEntry(num, startMs)
                 when {
-                    entry != null && wasAnswered(entry) -> {
+                    entry != null && wasAnswered(entry) && !wasOffhook -> {
                         loggedCallKeys.add(key)
                         NtfyRepository.logDuration(num, code, entry.duration)
                     }
@@ -256,6 +260,35 @@ class CallReceiverService : Service() {
         startForeground(2, buildPersistentNotification("Iniciando... | $topic"))
         if (code.isNullOrEmpty()) { stopSelf(); return START_NOT_STICKY }
         addDummyOverlay()
+        val cipNum    = Prefs.getCallInProgressNum(this)
+        val cipCode   = Prefs.getCallInProgressCode(this)
+        val cipAnswer = Prefs.getCallInProgressAnswerMs(this)
+        if (cipNum.isNotEmpty() && cipAnswer > 0L) {
+            val callState = try {
+                @Suppress("DEPRECATION")
+                (getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager).callState
+            } catch (_: Exception) { TelephonyManager.CALL_STATE_IDLE }
+            if (callState == TelephonyManager.CALL_STATE_OFFHOOK) {
+                wasOffhook     = true
+                offhookNum     = cipNum
+                offhookCode    = cipCode
+                offhookStartMs = Prefs.getLastCallStartMs(this)
+                answerMs       = cipAnswer
+            } else {
+                Prefs.clearCallInProgress(this)
+                val lastStart = Prefs.getLastCallStartMs(this)
+                Prefs.clearLastCall(this)
+                val appSec = (System.currentTimeMillis() - cipAnswer) / 1000L
+                if (lastStart > 0L) {
+                    val key = "$cipNum|$lastStart"
+                    if (!loggedCallKeys.contains(key)) {
+                        scheduleDefinitiveCheck(cipNum, cipCode, lastStart, retriesLeft = 10, appFallbackSec = appSec)
+                    }
+                } else if (appSec >= 7L) {
+                    NtfyRepository.logDuration(cipNum, cipCode, appSec)
+                }
+            }
+        }
         connectWebSocket()
         return START_STICKY
     }
@@ -332,7 +365,10 @@ class CallReceiverService : Service() {
         lastCalledCode      = Prefs.getCode(this) ?: ""
         outgoingCallPending = true
         // Solo iniciar tracking si no hay llamada activa
-        if (!wasOffhook) startDurationTracking(clean, lastCalledCode)
+        if (!wasOffhook) {
+            startDurationTracking(clean, lastCalledCode)
+            Prefs.saveLastCall(this, clean, lastCalledCode, pollStartMs)
+        }
         updatePersistentNotification("Llamando: $clean")
 
         // Despertar pantalla

@@ -159,6 +159,13 @@ object Prefs {
     fun getLastCallCode(ctx: Context): String = prefs(ctx).getString("lc_code", "") ?: ""
     fun getLastCallStartMs(ctx: Context): Long = prefs(ctx).getLong("lc_startms", 0L)
 
+    fun clearLastCall(ctx: Context) =
+        prefs(ctx).edit()
+            .remove("lc_num")
+            .remove("lc_code")
+            .remove("lc_startms")
+            .apply()
+
     // ── UUID permanente del dispositivo (se genera una sola vez) ─────────────
 
     fun getUuid(ctx: Context): String {
