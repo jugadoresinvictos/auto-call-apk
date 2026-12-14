@@ -1,0 +1,45 @@
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2C0E90"/>
+      <stop offset="100%" stop-color="#09031E"/>
+    </linearGradient>
+    <linearGradient id="ico" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#EAB0FF"/>
+      <stop offset="100%" stop-color="#9040E8"/>
+    </linearGradient>
+    <linearGradient id="sig" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D080FF"/>
+      <stop offset="100%" stop-color="#7020C0"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background rounded square -->
+  <rect width="32" height="32" rx="8" fill="url(#bg)"/>
+  <!-- Subtle inner border -->
+  <rect x="1" y="1" width="30" height="30" rx="7.2" fill="none"
+        stroke="#6820C0" stroke-width="1" opacity="0.55"/>
+
+  <!-- Phone handset -->
+  <path filter="url(#glow)" fill="url(#ico)"
+    d="M9.5 12.2 C9.2 10.8 10.3 9 11.8 8.4 L13.6 7.8 L15.8 12.6 L13.6 14.1
+       C14.6 16.1 16.2 17.7 18.2 18.6 L19.8 16.6 L24.4 18.6 L23.8 20.6
+       C23.2 22.2 21.1 23.1 19.4 22.4 C13.2 20.0 9.0 16.0 9.5 12.2 Z"/>
+
+  <!-- Signal arc — inner -->
+  <path fill="none" stroke="url(#sig)" stroke-width="2.2"
+        stroke-linecap="round" opacity="0.9"
+        d="M 20.5 10 A 5 5 0 0 1 24.6 14.4"/>
+
+  <!-- Signal arc — outer -->
+  <path fill="none" stroke="url(#sig)" stroke-width="1.6"
+        stroke-linecap="round" opacity="0.5"
+        d="M 22 7 A 8.5 8.5 0 0 1 28 14"/>
+
+  <!-- Signal dot at center of waves -->
+  <circle cx="20.5" cy="10" r="1.4" fill="#E0A0FF" opacity="0.9"/>
+</svg>
