@@ -25,7 +25,11 @@ class AutoCallAccessibilityService : AccessibilityService() {
     private var speakerCancelRunnable: Runnable? = null
     private var callCancelRunnable: Runnable? = null
 
-    override fun onServiceConnected() { instance = this }
+    override fun onServiceConnected() {
+        instance = this
+        if (pendingAutoSpeaker) scheduleSpeakerClick()
+        if (pendingAutoCall) scheduleCallClick()
+    }
     override fun onInterrupt() {}
     override fun onUnbind(intent: android.content.Intent?): Boolean {
         instance = null

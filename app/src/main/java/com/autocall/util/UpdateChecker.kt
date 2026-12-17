@@ -26,6 +26,13 @@ object UpdateChecker {
     private const val PREF_NAME   = "update_checker"
     private const val KEY_SKIPPED = "skipped_version"
 
+    // Cliente rápido para version.txt y notes.txt
+    private val checkClient = OkHttpClient.Builder()
+        .connectTimeout(5, TimeUnit.SECONDS)
+        .readTimeout(5, TimeUnit.SECONDS)
+        .build()
+
+    // Cliente lento solo para descarga del APK
     private val client = OkHttpClient.Builder()
         .connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(5, TimeUnit.MINUTES)
@@ -41,7 +48,7 @@ object UpdateChecker {
     }
 
     private fun fetchVersion(activity: Activity, silent: Boolean) {
-        client.newCall(Request.Builder().url(VERSION_URL).build())
+        checkClient.newCall(Request.Builder().url(VERSION_URL).build())
             .enqueue(object : Callback {
                 override fun onFailure(call: Call, e: java.io.IOException) {
                     if (!silent) activity.runOnUiThread {
@@ -96,7 +103,7 @@ object UpdateChecker {
     }
 
     private fun fetchNotesAndShow(activity: Activity, newVersion: String) {
-        client.newCall(Request.Builder().url(NOTES_URL).build())
+        checkClient.newCall(Request.Builder().url(NOTES_URL).build())
             .enqueue(object : Callback {
                 override fun onFailure(call: Call, e: java.io.IOException) {
                     activity.runOnUiThread { showUpdateDialog(activity, newVersion, "") }

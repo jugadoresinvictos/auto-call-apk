@@ -1,0 +1,10 @@
+[Unit]
+Description=Backup AutoCall cada noche a medianoche
+Requires=autocall-backup.service
+
+[Timer]
+OnCalendar=*-*-* 00:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

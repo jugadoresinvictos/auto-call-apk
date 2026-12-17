@@ -9,7 +9,7 @@ from fastapi import FastAPI, Request, Form, HTTPException, WebSocket, WebSocketD
 from fastapi.responses import HTMLResponse, StreamingResponse, RedirectResponse, Response, JSONResponse
 import uvicorn
 
-ROOT       = Path(r"C:\apk-server")
+ROOT       = Path(__file__).parent
 DB_PATH    = ROOT / "calls.db"
 ADMIN_USER = "Jugador"
 ADMIN_PASS = "@123Undostres"

@@ -1,0 +1,11 @@
+[Unit]
+Description=AutoCall Backup a Pixeldrain
+After=network.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/opt/apk-server
+ExecStart=/opt/apk-server/venv/bin/python backup.py
+StandardOutput=journal
+StandardError=journal

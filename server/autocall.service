@@ -1,0 +1,16 @@
+[Unit]
+Description=AutoCall Web Server
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/apk-server
+ExecStart=/opt/apk-server/venv/bin/uvicorn serve:app --host 0.0.0.0 --port 9090
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

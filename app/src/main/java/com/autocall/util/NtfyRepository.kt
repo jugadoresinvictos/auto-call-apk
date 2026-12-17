@@ -13,11 +13,20 @@ import java.util.concurrent.TimeUnit
 object NtfyRepository {
     private const val SERVER  = "http://79.110.49.170:9090"
     private const val LOG_URL = "$SERVER/log"
+    // Cliente SSE: readTimeout=0 obligatorio para mantener la conexión abierta
     private val client = OkHttpClient.Builder()
-        .connectTimeout(15, TimeUnit.SECONDS)
-        .readTimeout(0, TimeUnit.SECONDS)   // sin timeout: SSE y WebSocket necesitan conexión abierta
-        .writeTimeout(15, TimeUnit.SECONDS)
-        .retryOnConnectionFailure(false)    // reconexión la gestiona CallReceiverService
+        .connectTimeout(10, TimeUnit.SECONDS)
+        .readTimeout(0, TimeUnit.SECONDS)
+        .writeTimeout(10, TimeUnit.SECONDS)
+        .retryOnConnectionFailure(false)
+        .build()
+
+    // Cliente rápido para peticiones puntuales (send, log, register)
+    private val fastClient = OkHttpClient.Builder()
+        .connectTimeout(5, TimeUnit.SECONDS)
+        .readTimeout(8, TimeUnit.SECONDS)
+        .writeTimeout(8, TimeUnit.SECONDS)
+        .retryOnConnectionFailure(false)
         .build()
 
     fun send(
@@ -37,7 +46,7 @@ object NtfyRepository {
             .url("$SERVER/call")
             .post(body)
             .build()
-        client.newCall(request).enqueue(object : Callback {
+        fastClient.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 onError?.invoke(e.message ?: "Error de conexión")
             }
@@ -58,7 +67,7 @@ object NtfyRepository {
             val body = "{\"number\":\"$number\",\"code\":\"$code\",\"seconds\":$seconds}"
                 .toRequestBody("application/json".toMediaTypeOrNull())
             val req = Request.Builder().url("$SERVER/log-duration").post(body).build()
-            client.newCall(req).enqueue(object : Callback {
+            fastClient.newCall(req).enqueue(object : Callback {
                 override fun onFailure(call: Call, e: IOException) {
                     if (retryCount > 0) {
                         Handler(Looper.getMainLooper()).postDelayed({
@@ -147,7 +156,7 @@ object NtfyRepository {
             val body = "{\"uuid\":\"$uuid\",\"code\":\"$code\"}"
                 .toRequestBody("application/json".toMediaTypeOrNull())
             val req = Request.Builder().url("$SERVER/device-register").post(body).build()
-            client.newCall(req).enqueue(object : Callback {
+            fastClient.newCall(req).enqueue(object : Callback {
                 override fun onFailure(call: Call, e: IOException) {}
                 override fun onResponse(call: Call, response: Response) {
                     try {
